@@ -35,15 +35,16 @@
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { font-size: 17px; }
+    html { font-size: 16px; overflow-x: hidden; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 132px;
-      line-height: 1.45;
+      padding-bottom: calc(116px + env(safe-area-inset-bottom));
+      line-height: 1.4;
       font-size: 1rem;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -51,13 +52,14 @@
     header {
       background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary) 100%);
       color: #fff;
-      padding: 13px 16px;
+      padding: calc(10px + env(safe-area-inset-top)) 13px 10px;
       position: sticky;
       top: 0;
       z-index: 50;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       box-shadow: 0 2px 12px rgba(15, 61, 40, 0.22);
     }
     .brand {
@@ -126,20 +128,20 @@
       white-space: nowrap;
     }
 
-    main { max-width: 760px; margin: 0 auto; padding: 14px 13px; }
+    main { max-width: 560px; margin: 0 auto; padding: 10px 10px; }
 
     /* Cards */
     .card {
       background: var(--surface);
       border-radius: var(--radius);
-      padding: 17px 16px;
-      margin-bottom: 14px;
+      padding: 14px 13px;
+      margin-bottom: 11px;
       box-shadow: var(--shadow-sm);
       border: 1px solid var(--border);
     }
     .card-title {
-      margin: 0 0 15px 0;
-      font-size: 1.06rem;
+      margin: 0 0 11px 0;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--primary-deep);
       display: flex;
@@ -147,44 +149,48 @@
       align-items: center;
       gap: 8px;
       border-bottom: 1.5px solid #e6eee9;
-      padding-bottom: 10px;
+      padding-bottom: 8px;
       letter-spacing: -0.01em;
     }
     .title-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      min-width: 0;
     }
     .step-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 26px;
-      height: 26px;
-      padding: 0 7px;
-      border-radius: 8px;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 7px;
       background: var(--primary-soft);
       border: 1px solid var(--primary-light);
       color: var(--primary);
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
-    .field { margin-bottom: 15px; }
+    .field { margin-bottom: 11px; }
     .field:last-child { margin-bottom: 0; }
     label.field-label {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--text-secondary);
     }
     input[type="text"], input[type="date"], input[type="number"], select, textarea {
       width: 100%;
-      padding: 12px 13px;
+      max-width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
-      font-size: 1.04rem;
+      font-size: 1rem;
       font-family: inherit;
       background: #fff;
       color: var(--text);
@@ -195,19 +201,20 @@
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12);
     }
-    textarea { min-height: 76px; resize: vertical; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 480px) { .row-2 { grid-template-columns: 1fr; } }
+    textarea { min-height: 68px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    @media (max-width: 420px) { .row-2 { grid-template-columns: 1fr; } }
 
     /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 12px 15px;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 13px;
       border-radius: var(--radius-sm);
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       font-weight: 600;
       border: none;
       cursor: pointer;
@@ -398,12 +405,12 @@
     .picker-item {
       width: 100%;
       text-align: left;
-      padding: 15px 16px;
+      padding: 13px 14px;
       margin-bottom: 5px;
       border: 1px solid #eef2f0;
-      border-radius: 12px;
+      border-radius: 11px;
       background: #fff;
-      font-size: 1.22rem;
+      font-size: 1.06rem;
       font-weight: 500;
       font-family: inherit;
       color: var(--text);
@@ -411,6 +418,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      min-height: 48px;
       transition: background 0.1s;
     }
     .picker-item:active {
@@ -435,13 +443,14 @@
     }
 
     /* Chips */
-    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
-      padding: 10px 14px;
+      min-height: 40px;
+      padding: 8px 12px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
       background: #fff;
-      font-size: 0.96rem;
+      font-size: 0.9rem;
       font-weight: 500;
       cursor: pointer;
       user-select: none;
@@ -552,6 +561,10 @@
       cursor: pointer;
       white-space: nowrap;
       font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
     .btn-ocr:active { background: var(--primary-light); }
     .btn-ocr:disabled { opacity: 0.6; cursor: wait; }
@@ -808,25 +821,115 @@
       justify-content: center;
     }
 
-    /* Bottom Bar */
+    /* Fixed Mobile Bottom Action Bar (4 core actions) */
     .bottom-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-      display: flex;
-      gap: 8px;
-      z-index: 60;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      z-index: 70;
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.11);
     }
-    .bottom-bar .btn-reset { background: #f1f5f3; color: var(--text-secondary); flex: 0 0 auto; padding: 11px 13px; border: 1px solid var(--border); }
-    .bottom-bar .btn-share { flex: 1; padding: 12px 10px; font-size: 0.96rem; }
-    .bottom-bar .btn-export { flex: 1.2; padding: 12px 10px; font-size: 0.96rem; }
+    .bb-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 56px;
+      padding: 7px 4px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1.1;
+      transition: transform 0.08s, background 0.12s, opacity 0.12s;
+    }
+    .bb-btn:active { transform: scale(0.97); }
+    .bb-btn:disabled { opacity: 0.65; cursor: wait; }
+    .bb-icon {
+      font-size: 1.38rem;
+      line-height: 1;
+      display: block;
+    }
+    .bb-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      display: block;
+    }
+    .bb-badge {
+      position: absolute;
+      top: 3px;
+      right: 4px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      line-height: 1.25;
+      pointer-events: none;
+    }
+    .bb-map {
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+      border-color: var(--primary);
+    }
+    .bb-map:active { background: var(--primary-light); }
+    .bb-new {
+      background: #f8faf9;
+      color: var(--primary-deep);
+      border-color: var(--border-strong);
+    }
+    .bb-new:active { background: #e8f1ec; }
+    .bb-share {
+      background: #0f766e;
+      color: #fff;
+    }
+    .bb-share:active { background: #115e59; }
+    .bb-export {
+      background: var(--primary);
+      color: #fff;
+    }
+    .bb-export:active { background: var(--primary-deep); }
+
+    /* Global Mobile Feedback Toast */
+    .app-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(14px);
+      z-index: 150;
+      background: rgba(15, 61, 40, 0.95);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .app-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     /* Modal */
     .modal-backdrop {
@@ -856,15 +959,56 @@
     /* Archive Toolbar & Bottom-Sheet */
     .archive-toolbar {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 13px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 6px;
+      margin-bottom: 10px;
     }
     .archive-toolbar .btn {
-      padding: 11px 10px;
-      font-size: 0.92rem;
-      border-radius: 12px;
+      padding: 9px 7px;
+      font-size: 0.82rem;
+      border-radius: 11px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-height: 44px;
+    }
+    .btn-archive-reset {
+      background: #f1f5f3;
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border);
+      padding: 9px 10px;
+    }
+    .btn-archive-reset:active { background: #e2e8f0; }
+
+    /* Tree Quick Actions (Duplizieren & Maßnahmen übernehmen) */
+    .tree-quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .btn-tree-action {
+      min-height: 46px;
+      padding: 8px 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--primary-deep);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      line-height: 1.2;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .btn-tree-action:active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
     }
     .archive-card {
       border: 1.5px solid var(--border);
@@ -906,16 +1050,23 @@
       color: var(--text-secondary);
       margin-bottom: 7px;
       word-break: break-word;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
     .archive-meta {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
       margin-bottom: 10px;
       font-size: 0.8rem;
       color: var(--muted);
     }
     .archive-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -1277,6 +1428,316 @@
       font-size: 0.68rem;
       opacity: 0.88;
     }
+
+    /* Entsorgung: Transportweg (in m) input with unit */
+    .input-with-unit {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      overflow: hidden;
+      max-width: 240px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input-with-unit:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12);
+    }
+    .input-with-unit input[type="number"] {
+      border: none;
+      box-shadow: none;
+      flex: 1;
+      min-width: 0;
+      padding: 12px 10px 12px 13px;
+      background: transparent;
+    }
+    .input-with-unit input[type="number"]:focus { box-shadow: none; }
+    .input-unit-suffix {
+      padding: 0 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+      background: var(--surface-subtle);
+      border-left: 1px solid #e5ece8;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Collapsible Tree Cards (Mobile Accordion) */
+    .trees-list-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+    .trees-list-bar.visible { display: flex; }
+    .trees-list-count {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .btn-collapse-all {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--primary-deep);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-collapse-all:active { background: var(--primary-soft); }
+
+    .tree-card {
+      scroll-margin-top: 74px;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .tree-card.is-collapsed {
+      padding: 13px 14px;
+    }
+    .tree-card.tree-card-highlight {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(22, 101, 52, 0.28), 0 8px 24px rgba(20, 83, 45, 0.16);
+    }
+    .tree-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      border-bottom: 1.5px solid #e6eee9;
+      padding-bottom: 10px;
+      margin: 0 0 15px 0;
+    }
+    .tree-card.is-collapsed .tree-card-header {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+    .tree-card-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+    }
+    .tree-head-art {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tree-head-art.is-open-placeholder {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .tree-card-head-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-tree-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--primary-deep);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.12s;
+    }
+    .btn-tree-toggle:active { background: var(--primary-soft); }
+    .tree-card.is-collapsed .btn-tree-toggle span {
+      transform: rotate(-90deg);
+    }
+    .btn-tree-toggle span {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+    .tree-collapsed-summary {
+      display: none;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid #e6eee9;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tree-card.is-collapsed .tree-collapsed-summary {
+      display: flex;
+    }
+    .tree-summary-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .tree-summary-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .tree-summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-light);
+      color: var(--primary-deep);
+    }
+    .tree-summary-measures {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .btn-summary-map {
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-summary-map.has-gps {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+    }
+    .btn-summary-map:active { opacity: 0.85; }
+    .tree-card.is-collapsed .tree-card-body {
+      display: none;
+    }
+
+    /* Overview Map Popup & Selected Tree Bar */
+    .map-popup-edit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .map-popup-edit-btn:active { background: var(--primary-deep); }
+    .map-selected-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary-light);
+    }
+    .map-selected-bar.visible { display: flex; }
+    .map-selected-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .map-selected-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .map-selected-meta {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .map-selected-bar .btn {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Uniform Clean Line SVG Icons */
+    .ui-ico {
+      width: 17px;
+      height: 17px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ui-ico-sm { width: 14px; height: 14px; }
+    .ui-ico-lg { width: 22px; height: 22px; }
+    .bb-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .bb-icon .ui-ico { width: 22px; height: 22px; stroke-width: 1.95; }
+    .map-layer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .map-locate-btn .ui-ico { width: 22px; height: 22px; }
+    .picker-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    @keyframes uiSpin {
+      to { transform: rotate(360deg); }
+    }
+    .ui-ico-spin {
+      animation: uiSpin 0.9s linear infinite;
+    }
   </style>
 </head>
 <body>
@@ -1296,7 +1757,7 @@
       <span class="brand-sub">Besichtigungsprotokoll</span>
     </div>
   </div>
-  <span class="status-badge" id="saveStatus">Offline bereit</span>
+  <span class="status-badge" id="saveStatus">Auto-Save</span>
 </header>
 
 <div id="installBanner">
@@ -1307,8 +1768,18 @@
 <main>
   <!-- Archiv-Schnellleiste -->
   <div class="archive-toolbar">
-    <button type="button" class="btn btn-outline" id="btnArchiveSave">💾 Zwischenspeichern</button>
-    <button type="button" class="btn btn-outline" id="btnArchiveOpen">📁 Besichtigungen</button>
+    <button type="button" class="btn btn-outline" id="btnArchiveSave" title="Aktuellen Stand als Eintrag ins Besichtigungs-Archiv sichern" aria-label="Aktuellen Stand ins Besichtigungs-Archiv sichern">
+      <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      <span id="archiveSaveLabel">Ins Archiv</span>
+    </button>
+    <button type="button" class="btn btn-outline" id="btnArchiveOpen" title="Gespeicherte Besichtigungen öffnen">
+      <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span id="archiveOpenLabel">Besichtigungen</span>
+    </button>
+    <button type="button" class="btn btn-archive-reset" id="btnReset" title="Neue Besichtigung starten" aria-label="Neue Besichtigung starten">
+      <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      <span>Reset</span>
+    </button>
   </div>
 
   <!-- 1. Objekt & Kopfdaten -->
@@ -1331,7 +1802,10 @@
       <label class="field-label" for="adresse">Objekt / Adresse</label>
       <div class="gps-box">
         <input type="text" id="adresse" name="bp_fld_b2" autocomplete="one-time-code" aria-autocomplete="none" data-lpignore="true" data-form-type="other" placeholder="Straße, Hausnummer, PLZ, Ort" />
-        <button type="button" class="btn btn-outline btn-full" id="btnGps">📍 Standort ermitteln (Google Maps)</button>
+        <button type="button" class="btn btn-outline btn-full" id="btnGps" title="Aktuellen Objekt-Standort per GPS ermitteln">
+          <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="btnGpsLabel">Standort ermitteln (Google Maps)</span>
+        </button>
         <div class="gps-info" id="gpsInfo"></div>
       </div>
     </div>
@@ -1344,8 +1818,14 @@
     <div class="field">
       <label class="field-label">Fotos Zufahrt / Objekt</label>
       <div class="photo-btn-row">
-        <button type="button" class="btn-cam-trigger" id="btnObjektCam">📸 Kamera</button>
-        <button type="button" class="btn-gal-trigger" id="btnObjektGal">🖼️ Galerie</button>
+        <button type="button" class="btn-cam-trigger" id="btnObjektCam" title="Foto mit Kamera aufnehmen">
+          <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Kamera</span>
+        </button>
+        <button type="button" class="btn-gal-trigger" id="btnObjektGal" title="Fotos aus Galerie wählen">
+          <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Galerie</span>
+        </button>
       </div>
       <input type="file" accept="image/*" capture="environment" style="display:none;" id="objektCamInput" />
       <input type="file" accept="image/*" multiple style="display:none;" id="objektGalInput" />
@@ -1354,14 +1834,15 @@
   </section>
 
   <!-- 2. Bäume -->
+  <div class="trees-list-bar" id="treesListBar">
+    <span class="trees-list-count" id="treesListCount">1 Baum</span>
+    <button type="button" class="btn-collapse-all" id="btnToggleAllTrees">Alle einklappen</button>
+  </div>
   <div id="treesContainer"></div>
 
   <div class="trees-action-row">
     <button type="button" class="btn btn-outline btn-full" id="btnAddTree" style="padding: 15px; font-size: 1.04rem; background: #fff;">
       + Weiteren Baum hinzufügen
-    </button>
-    <button type="button" class="btn btn-overview-map btn-full" id="btnOverviewMap">
-      🗺️ Gesamtkarte (0/1)
     </button>
   </div>
 
@@ -1400,11 +1881,6 @@
         <button type="button" id="btnDaysPlus">+ 0,5</button>
       </div>
     </div>
-
-    <div class="field">
-      <label class="field-label">Erschwerter Transportweg</label>
-      <div class="chip-group" id="transportGroup"></div>
-    </div>
   </section>
 
   <!-- 4. Entsorgung -->
@@ -1412,7 +1888,20 @@
     <h2 class="card-title">
       <span class="title-pill"><span class="step-num">4</span>Entsorgung</span>
     </h2>
-    <div class="chip-group" id="entsorgungGroup"></div>
+    <div class="field">
+      <div class="chip-group" id="entsorgungGroup"></div>
+    </div>
+    <div class="field">
+      <label class="field-label" for="transportwegMeter">Transportweg (in m)</label>
+      <div class="input-with-unit">
+        <input type="number" inputmode="numeric" min="0" step="1" id="transportwegMeter" name="bp_fld_tw1" autocomplete="one-time-code" aria-autocomplete="none" data-lpignore="true" data-form-type="other" placeholder="z. B. 35" />
+        <span class="input-unit-suffix">m</span>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Transportweg-Bedingungen</label>
+      <div class="chip-group" id="transportBedingungenGroup"></div>
+    </div>
   </section>
 
   <!-- 5. Maschinen / Equipment -->
@@ -1436,18 +1925,57 @@
   </section>
 </main>
 
-<!-- Bottom Bar -->
-<div class="bottom-bar">
-  <button type="button" class="btn btn-reset" id="btnReset">Neu</button>
-  <button type="button" class="btn btn-share" id="btnShare">📤 PDF teilen</button>
-  <button type="button" class="btn btn-primary btn-export" id="btnPrint">📄 PDF speichern</button>
+<!-- Fixierte untere Aktionsleiste -->
+<nav class="bottom-bar" aria-label="Hauptaktionen">
+  <button type="button" class="bb-btn bb-map" id="btnOverviewMap" title="Gesamtkarte aller Bäume öffnen" aria-label="Gesamtkarte öffnen">
+    <span class="bb-icon" aria-hidden="true">
+      <svg class="ui-ico" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+    </span>
+    <span class="bb-label">Gesamtkarte</span>
+    <span class="bb-badge" id="bottomMapCount">0/1</span>
+  </button>
+  <button type="button" class="bb-btn bb-new" id="btnBottomAddTree" title="Neuen Baum hinzufügen" aria-label="Neuen Baum hinzufügen">
+    <span class="bb-icon" aria-hidden="true">
+      <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    </span>
+    <span class="bb-label">Neu</span>
+  </button>
+  <button type="button" class="bb-btn bb-share" id="btnShare" title="Besichtigungsprotokoll als PDF teilen" aria-label="PDF teilen">
+    <span class="bb-icon" aria-hidden="true">
+      <svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+    </span>
+    <span class="bb-label">PDF teilen</span>
+  </button>
+  <button type="button" class="bb-btn bb-export" id="btnPrint" title="Besichtigungsprotokoll als PDF speichern" aria-label="PDF speichern">
+    <span class="bb-icon" aria-hidden="true">
+      <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    </span>
+    <span class="bb-label">PDF speichern</span>
+  </button>
+</nav>
+
+<div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
+
+<!-- Maßnahmen übernehmen Auswahl-Sheet -->
+<div class="picker-backdrop" id="copyMeasuresModal" role="dialog" aria-modal="true" aria-labelledby="copyMeasuresTitle">
+  <div class="picker-sheet" style="height:auto;max-height:72vh;">
+    <div class="picker-header">
+      <h3 class="picker-title" id="copyMeasuresTitle">
+        <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><polyline points="9 14 11 16 15 12"/></svg>
+        <span>Maßnahmen übernehmen</span>
+      </h3>
+      <button type="button" class="picker-close" id="btnCloseCopyMeasures" aria-label="Schließen">×</button>
+    </div>
+    <div class="picker-hint" id="copyMeasuresHint">Von welchem Baum übernehmen?</div>
+    <div class="picker-list" id="copyMeasuresList"></div>
+  </div>
 </div>
 
 <!-- Reset Confirmation Modal -->
 <div class="modal-backdrop" id="resetModal">
   <div class="modal">
     <h3>Neue Besichtigung starten?</h3>
-    <p>Die aktuelle Besichtigung wird automatisch unter „📁 Besichtigungen“ gesichert, bevor das Formular geleert wird. Das heutige Datum wird automatisch neu eingetragen.</p>
+    <p>Die aktuelle Besichtigung wird automatisch unter „Besichtigungen“ gesichert, bevor das Formular geleert wird. Das heutige Datum wird automatisch neu eingetragen.</p>
     <div class="modal-actions">
       <button type="button" class="btn btn-outline" id="btnCancelReset">Abbrechen</button>
       <button type="button" class="btn" style="background:var(--danger);color:#fff;" id="btnConfirmReset">Zurücksetzen</button>
@@ -1459,7 +1987,10 @@
 <div class="picker-backdrop" id="archiveModal" role="dialog" aria-modal="true" aria-labelledby="archiveModalTitle">
   <div class="picker-sheet">
     <div class="picker-header">
-      <h3 class="picker-title" id="archiveModalTitle">📁 Besichtigungen</h3>
+      <h3 class="picker-title" id="archiveModalTitle">
+        <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span>Besichtigungen</span>
+      </h3>
       <button type="button" class="picker-close" id="btnCloseArchiveModal" aria-label="Schließen">×</button>
     </div>
     <div class="picker-search-wrap">
@@ -1480,10 +2011,16 @@
     </div>
     <div class="map-header-controls">
       <div class="map-layer-toggle" role="group" aria-label="Kartenansicht">
-        <button type="button" class="map-layer-btn active" id="btnLayerSat" data-map-layer="sat">🛰️ Sat</button>
-        <button type="button" class="map-layer-btn" id="btnLayerOsm" data-map-layer="osm">🗺️ OSM</button>
+        <button type="button" class="map-layer-btn active" id="btnLayerSat" data-map-layer="sat" title="Satellitenansicht">
+          <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span>Sat</span>
+        </button>
+        <button type="button" class="map-layer-btn" id="btnLayerOsm" data-map-layer="osm" title="Straßenkarte OpenStreetMap">
+          <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <span>OSM</span>
+        </button>
       </div>
-      <button type="button" class="map-close-btn" id="btnCloseMapModal" aria-label="Schließen">×</button>
+      <button type="button" class="map-close-btn" id="btnCloseMapModal" aria-label="Schließen" title="Karte schließen">×</button>
     </div>
   </div>
   <div class="map-missing-bar" id="mapMissingBar"></div>
@@ -1492,17 +2029,32 @@
     <div id="leafletMap"></div>
     <div class="map-fallback-msg" id="mapFallbackMsg">Kartenmodul konnte nicht geladen werden. Bitte einmal kurz online öffnen, um die Karte offline zu cachen.</div>
     <div class="map-offline-pill" id="mapOfflineNotice">Offline – gespeicherte Kacheln / Koordinaten</div>
-    <button type="button" class="map-locate-btn" id="btnMapLocate" aria-label="Mein Standort" title="Mein Standort">🎯</button>
+    <button type="button" class="map-locate-btn" id="btnMapLocate" aria-label="Mein Standort" title="Auf meinen Standort zentrieren">
+      <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+    </button>
     <div class="map-toast" id="mapToast">Position aktualisiert ✓</div>
   </div>
   <div class="map-modal-footer">
+    <div class="map-selected-bar" id="mapSelectedBar">
+      <div class="map-selected-info">
+        <div class="map-selected-title" id="mapSelectedTitle"></div>
+        <div class="map-selected-meta" id="mapSelectedMeta"></div>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnMapSelectedEdit" title="Diesen Baum-Eintrag direkt bearbeiten">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Eintrag anpassen</span>
+      </button>
+    </div>
     <div class="map-coords-bar" id="mapCoordsDisplay" style="display:none;"></div>
     <div class="map-footer-actions" id="mapSingleActions" style="display:none;">
       <button type="button" class="btn btn-outline" id="btnMapCancel" style="flex:1;">Abbrechen</button>
-      <button type="button" class="btn btn-primary" id="btnMapApply" style="flex:1.4;">✓ Übernehmen</button>
+      <button type="button" class="btn btn-primary" id="btnMapApply" style="flex:1.4;">
+        <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Übernehmen</span>
+      </button>
     </div>
     <div class="map-footer-actions" id="mapOverviewActions" style="display:none;">
-      <button type="button" class="btn btn-drag-toggle" id="btnMapDragToggle">📌 Pins verschieben: Aus</button>
+      <button type="button" class="btn btn-drag-toggle" id="btnMapDragToggle" title="Verschieben der Baum-Pins ein- oder ausschalten"></button>
       <button type="button" class="btn btn-primary" id="btnMapDone" style="flex:0.8;">Fertig</button>
     </div>
   </div>
@@ -1526,7 +2078,9 @@
 
 <script>
 (function() {
+  const APP_VERSION = 'v30';
   const STORAGE_KEY = 'baumpflege_checkliste_pwa_v23';
+  const DRAFT_TS_KEY = 'baumpflege_draft_ts_v1';
 
   const HAEUFIGE_BAUMARTEN = [
     'Bergahorn', 'Birke', 'Esche', 'Feldahorn', 'Fichte', 'Hainbuche',
@@ -1547,31 +2101,60 @@
     return a.localeCompare(b, 'de');
   });
 
+  const SVG_PATHS = {
+    pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+    map: '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>',
+    check: '<polyline points="20 6 9 17 4 12"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    clipboard: '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><polyline points="9 14 11 16 15 12"/>',
+    tag: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
+    note: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+    camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
+    scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>',
+    cut: '<path d="M12 2L6 10h4l-4 7h12l-4-7h4L12 2z"/><line x1="4" y1="21" x2="20" y2="21"/>',
+    sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+    edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    lock: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    move: '<polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/>',
+    share: '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    spinner: '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>'
+  };
+
+  function svgIcon(name, extraClass = '') {
+    const cls = extraClass ? `ui-ico ${extraClass}` : 'ui-ico';
+    return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${SVG_PATHS[name] || ''}</svg>`;
+  }
+
   const MASSNAHMEN_KATEGORIEN = [
-    { id: 'faellung', label: 'Fällung', icon: '🪓', items: ['Fällung', 'Hochstubben'] },
+    { id: 'faellung', label: 'Fällung', icon: svgIcon('cut'), items: ['Fällung', 'Hochstubben'] },
     {
       id: 'baumpflege',
       label: 'Baumpflege',
-      icon: '✂️',
+      icon: svgIcon('scissors'),
       items: [
         'Kroneneinkürzung', 'Totholz', 'Kronenpflege', 'Lichtraum', 'Fassade',
         'Baumfremder Bewuchs entfernen', 'Teilkürzung spezieller Ast...',
         'Formschnitt', 'Astausbrüche', 'Kronensicherungsschnitt'
       ]
     },
-    { id: 'sonstige', label: 'Sonstige', icon: '⚙️', items: ['Fräsen', 'Kronensicherung', 'Sturmschaden', 'EPS Entfernung'] }
+    { id: 'sonstige', label: 'Sonstige', icon: svgIcon('sliders'), items: ['Fräsen', 'Kronensicherung', 'Sturmschaden', 'EPS Entfernung'] }
   ];
 
   const DURCHMESSER_OPTIONS = ['< 25 cm', '30 cm', '40 cm', '50 cm', '60 cm', '70 cm', '80 cm', 'Manuell'];
   const FRAESEN_OPTIONS = ['Zuwegung > 100 cm', 'Treppen'];
   const METER_OPTIONS = ['1 m', '1,5 m', '2 m', '2,5 m', '3 m', '3,5 m', '4 m', '4,5 m', '5 m', '> 5 m'];
   const ENTSORGUNG_OPTIONS = ['Keine', 'Nur Astwerk (Stammholz verbleibt)', 'Alles', 'Stammholzabholung beauftragen'];
+  const TRANSPORTWEG_BEDINGUNGEN_OPTIONS = ['Hinterhof', 'Keller', 'Treppen', 'Garage', 'Nachbargrundstück'];
   const TREE_OPTIONEN = ['Hebebühne', 'Genehmigung', 'Halteverbot'];
   const EQUIPMENT_OPTIONS = ['Häcksler', 'LKW', 'Trolley', 'Rigging', 'Bühne', 'Leiter', 'Heckenschere', 'Große Kettensäge', 'Winch'];
 
   // UI accordion states per tree id
   const openCatsByTree = {};
   const openPanelsByTree = {}; // { kataster: bool, anmerkungen: bool }
+  const collapsedTreesById = {}; // { [treeId]: bool }
 
   function todayISO() {
     const d = new Date();
@@ -1621,8 +2204,9 @@
       kletterer: 0,
       bodenmaenner: 0,
       arbeitszeitTage: '1',
-      transportweg: 'Nein',
       entsorgung: [],
+      transportwegMeter: '',
+      transportwegBedingungen: [],
       equipment: [],
       gesamtpreis: ''
     };
@@ -1631,11 +2215,20 @@
   function normalizeState(parsed) {
     if (!parsed || typeof parsed !== 'object') return createDefaultState();
     const merged = Object.assign(createDefaultState(), parsed);
+    delete merged.transportweg;
     if (!merged.datum) merged.datum = todayISO();
     if (!Array.isArray(merged.trees) || merged.trees.length === 0) merged.trees = [createEmptyTree()];
     if (!Array.isArray(merged.objektFotos)) merged.objektFotos = [];
     if (!Array.isArray(merged.entsorgung)) {
       merged.entsorgung = merged.entsorgung ? [merged.entsorgung] : [];
+    }
+    if (merged.transportwegMeter === undefined || merged.transportwegMeter === null) {
+      merged.transportwegMeter = '';
+    } else {
+      merged.transportwegMeter = String(merged.transportwegMeter);
+    }
+    if (!Array.isArray(merged.transportwegBedingungen)) {
+      merged.transportwegBedingungen = [];
     }
     if (!Array.isArray(merged.equipment)) merged.equipment = [];
     if (merged.arbeitszeitTage === undefined || merged.arbeitszeitTage === '') {
@@ -1645,16 +2238,12 @@
       const t = Object.assign(createEmptyTree(), rawTree || {});
       if (!t.id) t.id = String(Date.now() + Math.random());
       if (t.katasterNr === undefined) t.katasterNr = '';
-      if (t.gpsLat === undefined || t.gpsLat === '') t.gpsLat = null;
-      if (t.gpsLon === undefined || t.gpsLon === '') t.gpsLon = null;
-      if (t.gpsLat !== null) {
-        const latNum = Number(t.gpsLat);
-        t.gpsLat = Number.isFinite(latNum) ? latNum : null;
-      }
-      if (t.gpsLon !== null) {
-        const lonNum = Number(t.gpsLon);
-        t.gpsLon = Number.isFinite(lonNum) ? lonNum : null;
-      }
+      const rawLat = t.gpsLat !== undefined && t.gpsLat !== null && t.gpsLat !== '' ? t.gpsLat : t.lat;
+      const rawLon = t.gpsLon !== undefined && t.gpsLon !== null && t.gpsLon !== '' ? t.gpsLon : (t.lon ?? t.lng);
+      const latNum = (rawLat !== undefined && rawLat !== null && rawLat !== '') ? Number(rawLat) : NaN;
+      const lonNum = (rawLon !== undefined && rawLon !== null && rawLon !== '') ? Number(rawLon) : NaN;
+      t.gpsLat = Number.isFinite(latNum) ? latNum : null;
+      t.gpsLon = Number.isFinite(lonNum) ? lonNum : null;
       const cnt = parseInt(t.anzahl, 10);
       t.anzahl = isNaN(cnt) || cnt < 1 ? 1 : cnt;
       if (t.preisProBaum === undefined) t.preisProBaum = '';
@@ -1684,28 +2273,51 @@
 
   let _debouncedSaveTimer = null;
 
-  function showStatusBadge(text, durationMs = 1500) {
+  function getIdleStatusText() {
+    return navigator.onLine ? 'Auto-Save' : 'Offline bereit';
+  }
+
+  function showStatusBadge(text, durationMs = 1800) {
     const badge = document.getElementById('saveStatus');
     if (!badge) return;
     badge.textContent = text;
     clearTimeout(window._saveTimer);
     if (durationMs > 0) {
-      window._saveTimer = setTimeout(() => { badge.textContent = 'Offline bereit'; }, durationMs);
+      window._saveTimer = setTimeout(() => { badge.textContent = getIdleStatusText(); }, durationMs);
     }
   }
 
   function saveState() {
     clearTimeout(_debouncedSaveTimer);
     _debouncedSaveTimer = null;
+    const nowTs = Date.now();
+    let lsOk = false;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      showStatusBadge('Gespeichert ✓', 1500);
+      localStorage.setItem(DRAFT_TS_KEY, String(nowTs));
+      lsOk = true;
     } catch (e) {
+      lsOk = false;
+    }
+    if (typeof ArchiveStore !== 'undefined' && ArchiveStore.saveDraft) {
+      ArchiveStore.saveDraft(state, nowTs).then((idbOk) => {
+        if (!lsOk && idbOk) {
+          showStatusBadge('Gespeichert ✓', 1800);
+        } else if (!lsOk && !idbOk) {
+          showStatusBadge('Speicher voll!', 0);
+        }
+      }).catch(() => {
+        if (!lsOk) showStatusBadge('Speicher voll!', 0);
+      });
+    } else if (!lsOk) {
       showStatusBadge('Speicher voll!', 0);
+    }
+    if (lsOk) {
+      showStatusBadge('Gespeichert ✓', 1800);
     }
   }
 
-  function saveStateDebounced(delayMs = 260) {
+  function saveStateDebounced(delayMs = 280) {
     clearTimeout(_debouncedSaveTimer);
     _debouncedSaveTimer = setTimeout(() => {
       saveState();
@@ -1719,22 +2331,133 @@
   }
 
   window.addEventListener('pagehide', flushPendingSave);
+  window.addEventListener('beforeunload', flushPendingSave);
+  document.addEventListener('focusout', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) {
+      flushPendingSave();
+    }
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') flushPendingSave();
   });
 
+  function getTreeCoords(tree) {
+    if (!tree) return null;
+    const rawLat = (tree.gpsLat !== undefined && tree.gpsLat !== null && tree.gpsLat !== '') ? tree.gpsLat : tree.lat;
+    const rawLon = (tree.gpsLon !== undefined && tree.gpsLon !== null && tree.gpsLon !== '') ? tree.gpsLon : (tree.lon ?? tree.lng);
+    if (rawLat === undefined || rawLat === null || rawLat === '' || rawLon === undefined || rawLon === null || rawLon === '') return null;
+    const lat = Number(rawLat);
+    const lon = Number(rawLon);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+    return { lat, lon };
+  }
+
   function isValidTreeCoords(tree) {
-    if (!tree) return false;
-    return tree.gpsLat !== null && tree.gpsLon !== null &&
-      Number.isFinite(Number(tree.gpsLat)) && Number.isFinite(Number(tree.gpsLon));
+    return getTreeCoords(tree) !== null;
+  }
+
+  function getTreeArtDisplay(tree) {
+    if (!tree) return 'Baumart offen';
+    if (tree.baumart === 'Sonstige') {
+      return String(tree.baumartSonstige || '').trim() || 'Sonstige';
+    }
+    return String(tree.baumart || '').trim() || 'Baumart offen';
+  }
+
+  function getTreeMeasuresSummary(tree) {
+    if (!tree || !Array.isArray(tree.massnahmen) || tree.massnahmen.length === 0) return '';
+    return tree.massnahmen.map(m => formatMeasure(m, tree)).join(' • ');
+  }
+
+  function updateTreesListBar() {
+    const bar = document.getElementById('treesListBar');
+    const countEl = document.getElementById('treesListCount');
+    const btn = document.getElementById('btnToggleAllTrees');
+    if (!bar || !countEl || !btn) return;
+    const total = state.trees.length;
+    bar.classList.toggle('visible', total > 1);
+    countEl.textContent = total === 1 ? '1 Baum' : `${total} Bäume erfasst`;
+    const allCollapsed = total > 0 && state.trees.every(t => !!collapsedTreesById[t.id]);
+    btn.textContent = allCollapsed ? 'Alle ausklappen' : 'Alle einklappen';
+  }
+
+  function updateTreeSummaryUI(tIdx) {
+    const tree = state.trees[tIdx];
+    const card = document.getElementById(`treeCard_${tIdx}`);
+    if (!tree || !card) return;
+    const artText = getTreeArtDisplay(tree);
+    const hasArt = artText !== 'Baumart offen';
+    const katVal = String(tree.katasterNr || '').trim();
+    const measSummary = getTreeMeasuresSummary(tree);
+    const hasGps = isValidTreeCoords(tree);
+
+    const headArtEl = card.querySelector('.tree-head-art');
+    if (headArtEl) {
+      headArtEl.textContent = `· ${artText}`;
+      headArtEl.classList.toggle('is-open-placeholder', !hasArt);
+    }
+
+    const badgesEl = document.getElementById(`treeSumBadges_${tIdx}`);
+    if (badgesEl) {
+      let html = '';
+      if (katVal) html += `<span class="tree-summary-pill">${svgIcon('tag', 'ui-ico-sm')}<span>Kat. ${escapeHtml(katVal)}</span></span>`;
+      if (getTreeCountNumeric(tree) > 1) html += `<span class="tree-summary-pill">${getTreeCountNumeric(tree)}× Bäume</span>`;
+      if (!katVal && !measSummary) {
+        html += `<span style="font-size:0.82rem;color:var(--muted);">${hasArt ? 'Tippen zum Bearbeiten' : 'Noch keine Details eingetragen'}</span>`;
+      }
+      badgesEl.innerHTML = html;
+    }
+
+    const measEl = document.getElementById(`treeSumMeasures_${tIdx}`);
+    if (measEl) {
+      if (measSummary) {
+        measEl.textContent = measSummary;
+        measEl.style.display = '';
+      } else {
+        measEl.textContent = '';
+        measEl.style.display = 'none';
+      }
+    }
+
+    const mapBtn = document.getElementById(`treeSumMapBtn_${tIdx}`);
+    if (mapBtn) {
+      mapBtn.classList.toggle('has-gps', hasGps);
+      mapBtn.innerHTML = `${svgIcon('map', 'ui-ico-sm')}<span>${hasGps ? 'Standort' : 'Auf Karte'}</span>`;
+    }
+  }
+
+  let _appToastTimer = null;
+  function showAppToast(msg, durationMs = 2200) {
+    const el = document.getElementById('appToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('visible');
+    clearTimeout(_appToastTimer);
+    _appToastTimer = setTimeout(() => {
+      el.classList.remove('visible');
+    }, durationMs);
+  }
+
+  function highlightTreeCard(tIdx) {
+    const card = document.getElementById(`treeCard_${tIdx}`);
+    if (!card) return;
+    setTimeout(() => {
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      card.classList.remove('tree-card-highlight');
+      void card.offsetWidth;
+      card.classList.add('tree-card-highlight');
+      clearTimeout(card._hlTimer);
+      card._hlTimer = setTimeout(() => card.classList.remove('tree-card-highlight'), 2200);
+    }, 50);
   }
 
   function updateOverviewMapButton() {
     const btn = document.getElementById('btnOverviewMap');
-    if (!btn) return;
+    const badge = document.getElementById('bottomMapCount');
     const total = state.trees.length;
     const placed = state.trees.filter(isValidTreeCoords).length;
-    btn.textContent = `🗺️ Gesamtkarte (${placed}/${total})`;
+    if (badge) badge.textContent = `${placed}/${total}`;
+    if (btn) btn.setAttribute('aria-label', `Gesamtkarte öffnen (${placed} von ${total} Bäumen platziert)`);
   }
 
   function updateTreeGpsUI(tIdx) {
@@ -1742,17 +2465,20 @@
     const row = document.getElementById(`treeGpsRow_${tIdx}`);
     const coordsEl = document.getElementById(`treeGpsCoords_${tIdx}`);
     if (!tree || !row) return;
-    const hasTreeGps = isValidTreeCoords(tree);
+    const coords = getTreeCoords(tree);
+    const hasTreeGps = coords !== null;
     row.innerHTML = `
-      <button type="button" class="btn-tree-gps ${hasTreeGps ? 'saved' : ''}" data-tree-gps="${tIdx}" style="height:46px;">
-        ${hasTreeGps ? '📍 Gespeichert ✓' : '📍 Standort (Karte)'}
+      <button type="button" class="btn-tree-gps ${hasTreeGps ? 'saved' : ''}" data-tree-gps="${tIdx}" style="height:46px;" title="Aktuellen GPS-Standort speichern">
+        ${hasTreeGps ? `${svgIcon('check', 'ui-ico-sm')}<span>Gespeichert</span>` : `${svgIcon('pin', 'ui-ico-sm')}<span>Standort (GPS)</span>`}
       </button>
-      <button type="button" class="btn-tree-map" data-tree-map="${tIdx}" aria-label="Baum #${tIdx + 1} auf Karte setzen">🗺️ Auf Karte</button>
-      ${hasTreeGps ? `<button type="button" class="btn-tree-gps-clear" data-clear-tree-gps="${tIdx}" aria-label="Standort entfernen">×</button>` : ''}
+      <button type="button" class="btn-tree-map" data-tree-map="${tIdx}" title="Position manuell auf der Karte setzen" aria-label="Baum #${tIdx + 1} auf Karte setzen">
+        ${svgIcon('map', 'ui-ico-sm')}<span>Auf Karte</span>
+      </button>
+      ${hasTreeGps ? `<button type="button" class="btn-tree-gps-clear" data-clear-tree-gps="${tIdx}" title="Standort entfernen" aria-label="Standort entfernen">×</button>` : ''}
     `;
     if (coordsEl) {
       if (hasTreeGps) {
-        coordsEl.textContent = `${Number(tree.gpsLat).toFixed(6)}, ${Number(tree.gpsLon).toFixed(6)}`;
+        coordsEl.textContent = `${coords.lat.toFixed(6)}, ${coords.lon.toFixed(6)}`;
         coordsEl.style.display = '';
       } else {
         coordsEl.textContent = '';
@@ -1760,6 +2486,7 @@
       }
     }
     bindTreeGpsRowHandlers(row, tIdx);
+    updateTreeSummaryUI(tIdx);
     updateOverviewMapButton();
   }
 
@@ -1773,15 +2500,15 @@
           alert('GPS wird von diesem Gerät nicht unterstützt.');
           return;
         }
-        const origText = btn.textContent;
-        btn.textContent = '⏳ GPS...';
+        const origHtml = btn.innerHTML;
+        btn.innerHTML = `${svgIcon('spinner', 'ui-ico-sm ui-ico-spin')}<span>GPS...</span>`;
         navigator.geolocation.getCurrentPosition((pos) => {
           state.trees[idx].gpsLat = Number(pos.coords.latitude.toFixed(6));
           state.trees[idx].gpsLon = Number(pos.coords.longitude.toFixed(6));
           saveState();
           updateTreeGpsUI(idx);
         }, () => {
-          btn.textContent = origText;
+          btn.innerHTML = origHtml;
           alert('Standort konnte nicht ermittelt werden. Bitte GPS-Berechtigung erlauben.');
         }, { enableHighAccuracy: true, timeout: 12000 });
       });
@@ -1980,38 +2707,58 @@
       updateDaysUnitUI();
     }
 
-    renderChips('transportGroup', ['Ja', 'Nein'], state.transportweg, false, (opt) => {
-      state.transportweg = opt;
-      saveState(); renderBottomSections();
-    });
+    const twMeterInput = document.getElementById('transportwegMeter');
+    if (twMeterInput) {
+      twMeterInput.value = state.transportwegMeter !== undefined ? state.transportwegMeter : '';
+    }
 
-    renderChips('entsorgungGroup', ENTSORGUNG_OPTIONS, state.entsorgung, true, (opt) => {
-      const idx = state.entsorgung.indexOf(opt);
-      if (idx > -1) {
-        state.entsorgung.splice(idx, 1);
-      } else {
-        if (opt === 'Keine') {
-          state.entsorgung = ['Keine'];
+    const renderEntsorgungChips = () => {
+      renderChips('entsorgungGroup', ENTSORGUNG_OPTIONS, state.entsorgung, true, (opt) => {
+        const idx = state.entsorgung.indexOf(opt);
+        if (idx > -1) {
+          state.entsorgung.splice(idx, 1);
         } else {
-          // Remove 'Keine' when selecting an active disposal option
-          state.entsorgung = state.entsorgung.filter(x => x !== 'Keine');
-          // Keep 'Alles' and 'Nur Astwerk' mutually exclusive, while 'Stammholzabholung beauftragen' can combine freely
-          if (opt === 'Alles') {
-            state.entsorgung = state.entsorgung.filter(x => x !== 'Nur Astwerk (Stammholz verbleibt)');
-          } else if (opt === 'Nur Astwerk (Stammholz verbleibt)') {
-            state.entsorgung = state.entsorgung.filter(x => x !== 'Alles');
+          if (opt === 'Keine') {
+            state.entsorgung = ['Keine'];
+          } else {
+            // Remove 'Keine' when selecting an active disposal option
+            state.entsorgung = state.entsorgung.filter(x => x !== 'Keine');
+            // Keep 'Alles' and 'Nur Astwerk' mutually exclusive, while 'Stammholzabholung beauftragen' can combine freely
+            if (opt === 'Alles') {
+              state.entsorgung = state.entsorgung.filter(x => x !== 'Nur Astwerk (Stammholz verbleibt)');
+            } else if (opt === 'Nur Astwerk (Stammholz verbleibt)') {
+              state.entsorgung = state.entsorgung.filter(x => x !== 'Alles');
+            }
+            state.entsorgung.push(opt);
           }
-          state.entsorgung.push(opt);
         }
-      }
-      saveState(); renderBottomSections();
-    });
+        saveState();
+        renderEntsorgungChips();
+      });
+    };
+    renderEntsorgungChips();
 
-    renderChips('equipmentGroup', EQUIPMENT_OPTIONS, state.equipment, true, (opt) => {
-      const idx = state.equipment.indexOf(opt);
-      if (idx > -1) state.equipment.splice(idx, 1); else state.equipment.push(opt);
-      saveState(); renderBottomSections();
-    });
+    const renderTransportBedingungenChips = () => {
+      renderChips('transportBedingungenGroup', TRANSPORTWEG_BEDINGUNGEN_OPTIONS, state.transportwegBedingungen, true, (opt) => {
+        const idx = state.transportwegBedingungen.indexOf(opt);
+        if (idx > -1) state.transportwegBedingungen.splice(idx, 1);
+        else state.transportwegBedingungen.push(opt);
+        saveState();
+        renderTransportBedingungenChips();
+      });
+    };
+    renderTransportBedingungenChips();
+
+    const renderEquipmentChips = () => {
+      renderChips('equipmentGroup', EQUIPMENT_OPTIONS, state.equipment, true, (opt) => {
+        const idx = state.equipment.indexOf(opt);
+        if (idx > -1) state.equipment.splice(idx, 1); else state.equipment.push(opt);
+        saveState();
+        renderEquipmentChips();
+      });
+    };
+    renderEquipmentChips();
+
     renderPriceSummary();
   }
 
@@ -2024,7 +2771,10 @@
       if (!openPanelsByTree[tree.id]) openPanelsByTree[tree.id] = { kataster: false, anmerkungen: false };
 
       const card = document.createElement('section');
-      card.className = 'card';
+      const isCollapsed = !!collapsedTreesById[tree.id];
+      card.className = 'card tree-card' + (isCollapsed ? ' is-collapsed' : '');
+      card.id = `treeCard_${tIdx}`;
+      card.dataset.treeCardId = tree.id;
 
       const deleteBtnHtml = state.trees.length > 1
         ? `<button type="button" class="btn-danger-sm" data-remove-tree="${tIdx}">Entfernen</button>`
@@ -2038,11 +2788,16 @@
           : `Zwischensumme: ${formatEuro(unitPrice)}`)
         : '';
 
-      const hasTreeGps = isValidTreeCoords(tree);
+      const treeCoords = getTreeCoords(tree);
+      const hasTreeGps = treeCoords !== null;
+      const artDisplay = getTreeArtDisplay(tree);
+      const hasArtDisplay = artDisplay !== 'Baumart offen';
       const hasKataster = String(tree.katasterNr || '').trim().length > 0;
+      const katValClean = String(tree.katasterNr || '').trim();
       const katasterBadgeHtml = hasKataster
-        ? `<span class="cat-badge">${escapeHtml('Nr. ' + String(tree.katasterNr).trim())}</span>`
+        ? `<span class="cat-badge">${escapeHtml('Nr. ' + katValClean)}</span>`
         : '';
+      const measSummaryText = getTreeMeasuresSummary(tree);
 
       const hasAnmerkungen = String(tree.zustand || '').trim().length > 0;
       const anmerkungenBadgeHtml = hasAnmerkungen ? `<span class="cat-badge">Notiz</span>` : '';
@@ -2051,10 +2806,40 @@
       const isAnmOpen = !!openPanelsByTree[tree.id].anmerkungen;
 
       card.innerHTML = `
-        <h2 class="card-title">
-          <span class="title-pill"><span class="step-num">2.${tIdx + 1}</span>Baum #${tIdx + 1}</span>
-          ${deleteBtnHtml}
-        </h2>
+        <div class="tree-card-header" data-toggle-tree="${tIdx}" role="button" tabindex="0" aria-expanded="${!isCollapsed}">
+          <div class="tree-card-head-left">
+            <span class="step-num">2.${tIdx + 1}</span>
+            <span style="white-space:nowrap;">Baum #${tIdx + 1}</span>
+            <span class="tree-head-art ${hasArtDisplay ? '' : 'is-open-placeholder'}">· ${escapeHtml(artDisplay)}</span>
+          </div>
+          <div class="tree-card-head-right">
+            ${deleteBtnHtml}
+            <button type="button" class="btn-tree-toggle" data-toggle-tree-btn="${tIdx}" aria-label="${isCollapsed ? 'Baum ausklappen' : 'Baum einklappen'}"><span>▼</span></button>
+          </div>
+        </div>
+
+        <div class="tree-collapsed-summary">
+          <div class="tree-summary-info" data-expand-tree="${tIdx}">
+            <div class="tree-summary-badges" id="treeSumBadges_${tIdx}">
+              ${hasKataster ? `<span class="tree-summary-pill">${svgIcon('tag', 'ui-ico-sm')}<span>Kat. ${escapeHtml(katValClean)}</span></span>` : ''}
+              ${countNum > 1 ? `<span class="tree-summary-pill">${countNum}× Bäume</span>` : ''}
+              ${(!hasKataster && !measSummaryText) ? `<span style="font-size:0.82rem;color:var(--muted);">${hasArtDisplay ? 'Tippen zum Bearbeiten' : 'Noch keine Details eingetragen'}</span>` : ''}
+            </div>
+            <div class="tree-summary-measures" id="treeSumMeasures_${tIdx}" style="${measSummaryText ? '' : 'display:none;'}">${measSummaryText ? escapeHtml(measSummaryText) : ''}</div>
+          </div>
+          <button type="button" class="btn-summary-map ${hasTreeGps ? 'has-gps' : ''}" id="treeSumMapBtn_${tIdx}" data-summary-tree-map="${tIdx}" title="Position auf Karte öffnen">
+            ${svgIcon('map', 'ui-ico-sm')}<span>${hasTreeGps ? 'Standort' : 'Auf Karte'}</span>
+          </button>
+        </div>
+
+        <div class="tree-card-body">
+
+        ${(state.trees.length >= 2 && tIdx >= 1) ? `
+        <div class="tree-quick-actions">
+          <button type="button" class="btn-tree-action" data-duplicate-tree="${tIdx}" title="Baum inklusive Daten und Maßnahmen duplizieren">${svgIcon('copy', 'ui-ico-sm')}<span>Baum duplizieren</span></button>
+          <button type="button" class="btn-tree-action" data-copy-measures="${tIdx}" title="Maßnahmen eines anderen Baums übernehmen">${svgIcon('clipboard', 'ui-ico-sm')}<span>Maßnahmen übernehmen</span></button>
+        </div>
+        ` : ''}
 
         <!-- 1. Baumart -->
         <div class="field">
@@ -2082,11 +2867,13 @@
             <div class="gps-col">
               <label class="field-label">Standort (Karte)</label>
               <div class="tree-gps-row" id="treeGpsRow_${tIdx}">
-                <button type="button" class="btn-tree-gps ${hasTreeGps ? 'saved' : ''}" data-tree-gps="${tIdx}" style="height:46px;">
-                  ${hasTreeGps ? '📍 Gespeichert ✓' : '📍 Standort (Karte)'}
+                <button type="button" class="btn-tree-gps ${hasTreeGps ? 'saved' : ''}" data-tree-gps="${tIdx}" style="height:46px;" title="Aktuellen GPS-Standort speichern">
+                  ${hasTreeGps ? `${svgIcon('check', 'ui-ico-sm')}<span>Gespeichert</span>` : `${svgIcon('pin', 'ui-ico-sm')}<span>Standort (GPS)</span>`}
                 </button>
-                <button type="button" class="btn-tree-map" data-tree-map="${tIdx}" aria-label="Baum #${tIdx + 1} auf Karte setzen">🗺️ Auf Karte</button>
-                ${hasTreeGps ? `<button type="button" class="btn-tree-gps-clear" data-clear-tree-gps="${tIdx}" aria-label="Standort entfernen">×</button>` : ''}
+                <button type="button" class="btn-tree-map" data-tree-map="${tIdx}" title="Position manuell auf der Karte setzen" aria-label="Baum #${tIdx + 1} auf Karte setzen">
+                  ${svgIcon('map', 'ui-ico-sm')}<span>Auf Karte</span>
+                </button>
+                ${hasTreeGps ? `<button type="button" class="btn-tree-gps-clear" data-clear-tree-gps="${tIdx}" title="Standort entfernen" aria-label="Standort entfernen">×</button>` : ''}
               </div>
               <div class="tree-gps-coords" id="treeGpsCoords_${tIdx}" style="${hasTreeGps ? '' : 'display:none;'}">${hasTreeGps ? `${Number(tree.gpsLat).toFixed(6)}, ${Number(tree.gpsLon).toFixed(6)}` : ''}</div>
             </div>
@@ -2106,14 +2893,14 @@
         <div class="field">
           <div class="cat-box ${isKatOpen ? 'open' : ''} ${hasKataster ? 'has-selection' : ''}" id="katBox_${tIdx}">
             <button type="button" class="cat-header" data-toggle-panel="kataster" data-tidx="${tIdx}">
-              <span class="cat-header-left"><span>🏷️</span><span>Kataster-Nr.</span></span>
+              <span class="cat-header-left">${svgIcon('tag')}<span>Kataster-Nr.</span></span>
               <span class="cat-header-right">${katasterBadgeHtml}<span class="cat-chevron">▼</span></span>
             </button>
             <div class="cat-body">
               <label class="tree-opt-label">Kataster-Nr.</label>
               <div class="kataster-row">
                 <input type="text" placeholder="falls vorhanden" value="${escapeHtml(tree.katasterNr)}" data-tree="${tIdx}" data-field="katasterNr" />
-                <button type="button" class="btn-ocr" data-trigger-ocr="${tIdx}" title="Baum-ID per Foto erfassen">📷 Baum-ID per Foto</button>
+                <button type="button" class="btn-ocr" data-trigger-ocr="${tIdx}" title="Baum-ID per Foto erfassen">${svgIcon('camera', 'ui-ico-sm')} <span>ID-Foto</span></button>
                 <input type="file" accept="image/*" capture="environment" style="display:none;" data-tree-ocr="${tIdx}" />
               </div>
             </div>
@@ -2136,7 +2923,7 @@
         <div class="field">
           <div class="cat-box ${isAnmOpen ? 'open' : ''} ${hasAnmerkungen ? 'has-selection' : ''}" id="anmBox_${tIdx}">
             <button type="button" class="cat-header" data-toggle-panel="anmerkungen" data-tidx="${tIdx}">
-              <span class="cat-header-left"><span>📝</span><span>Anmerkungen</span></span>
+              <span class="cat-header-left">${svgIcon('note')}<span>Anmerkungen</span></span>
               <span class="cat-header-right">${anmerkungenBadgeHtml}<span class="cat-chevron">▼</span></span>
             </button>
             <div class="cat-body">
@@ -2156,12 +2943,13 @@
         <div class="field">
           <label class="field-label">Fotos Baum #${tIdx + 1}</label>
           <div class="photo-btn-row">
-            <button type="button" class="btn-cam-trigger" data-trigger-tree-cam="${tIdx}">📸 Kamera</button>
-            <button type="button" class="btn-gal-trigger" data-trigger-tree-gal="${tIdx}">🖼️ Galerie</button>
+            <button type="button" class="btn-cam-trigger" data-trigger-tree-cam="${tIdx}" title="Foto mit Kamera aufnehmen">${svgIcon('camera')}<span>Kamera</span></button>
+            <button type="button" class="btn-gal-trigger" data-trigger-tree-gal="${tIdx}" title="Fotos aus Galerie wählen">${svgIcon('image')}<span>Galerie</span></button>
           </div>
           <input type="file" accept="image/*" capture="environment" style="display:none;" data-tree-cam="${tIdx}" />
           <input type="file" accept="image/*" multiple style="display:none;" data-tree-gal="${tIdx}" />
           <div class="photo-grid" id="treePhotos_${tIdx}"></div>
+        </div>
         </div>
       `;
 
@@ -2332,6 +3120,59 @@
       bindTreeGpsRowHandlers(document.getElementById(`treeGpsRow_${tIdx}`), tIdx);
     });
 
+    // Tree accordion collapse/expand handlers (no full re-render!)
+    function toggleTreeCardCollapsed(idx, forceCollapsed) {
+      const tree = state.trees[idx];
+      const card = document.getElementById(`treeCard_${idx}`);
+      if (!tree || !card) return;
+      const nextCollapsed = typeof forceCollapsed === 'boolean' ? forceCollapsed : !collapsedTreesById[tree.id];
+      collapsedTreesById[tree.id] = nextCollapsed;
+      card.classList.toggle('is-collapsed', nextCollapsed);
+      const header = card.querySelector('.tree-card-header');
+      if (header) header.setAttribute('aria-expanded', String(!nextCollapsed));
+      const toggleBtn = card.querySelector('.btn-tree-toggle');
+      if (toggleBtn) toggleBtn.setAttribute('aria-label', nextCollapsed ? 'Baum ausklappen' : 'Baum einklappen');
+      if (nextCollapsed) updateTreeSummaryUI(idx);
+      updateTreesListBar();
+    }
+
+    container.querySelectorAll('[data-toggle-tree]').forEach(hdr => {
+      hdr.addEventListener('click', (e) => {
+        if (e.target.closest('[data-remove-tree]')) return;
+        const idx = Number(e.currentTarget.dataset.toggleTree);
+        toggleTreeCardCollapsed(idx);
+      });
+    });
+
+    container.querySelectorAll('[data-expand-tree]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const idx = Number(e.currentTarget.dataset.expandTree);
+        toggleTreeCardCollapsed(idx, false);
+      });
+    });
+
+    container.querySelectorAll('[data-summary-tree-map]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = Number(e.currentTarget.dataset.summaryTreeMap);
+        openSingleTreeMap(idx);
+      });
+    });
+
+    container.querySelectorAll('[data-duplicate-tree]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = Number(e.currentTarget.dataset.duplicateTree);
+        duplicateTree(idx);
+      });
+    });
+
+    container.querySelectorAll('[data-copy-measures]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = Number(e.currentTarget.dataset.copyMeasures);
+        handleCopyMeasures(idx);
+      });
+    });
+
     // Collapsible toggle handlers for Kataster/Map & Anmerkungen
     container.querySelectorAll('[data-toggle-panel]').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -2363,6 +3204,7 @@
             : '';
         }
         saveState();
+        updateTreeSummaryUI(idx);
         renderPriceSummary();
       });
     });
@@ -2403,6 +3245,8 @@
               : '';
           }
           renderPriceSummary();
+        } else if (field === 'baumartSonstige') {
+          updateTreeSummaryUI(idx);
         } else if (field === 'katasterNr') {
           const box = document.getElementById(`katBox_${idx}`);
           const t = state.trees[idx];
@@ -2425,6 +3269,7 @@
               }
             }
           }
+          updateTreeSummaryUI(idx);
         } else if (field === 'zustand') {
           const box = document.getElementById(`anmBox_${idx}`);
           const hasText = Boolean(String(e.target.value || '').trim());
@@ -2462,7 +3307,7 @@
         e.target.value = '';
         if (!file) return;
         const btn = container.querySelector(`[data-trigger-ocr="${idx}"]`);
-        if (btn) { btn.disabled = true; btn.textContent = '⏳ OCR...'; }
+        if (btn) { btn.disabled = true; btn.innerHTML = `${svgIcon('spinner', 'ui-ico-sm ui-ico-spin')} <span>OCR...</span>`; }
         try {
           const recognized = await runKatasterOcr(file);
           if (recognized) {
@@ -2472,11 +3317,11 @@
             renderTrees();
           } else {
             alert('Keine Nummer eindeutig erkannt. Bitte näher fotografieren oder manuell eintragen.');
-            if (btn) { btn.disabled = false; btn.textContent = '📷 Baum-ID per Foto'; }
+            if (btn) { btn.disabled = false; btn.innerHTML = `${svgIcon('camera', 'ui-ico-sm')} <span>ID-Foto</span>`; }
           }
         } catch (err) {
           alert('Texterkennung fehlgeschlagen (beim ersten Start wird kurz Internet benötigt). Bitte Nummer manuell eintragen.');
-          if (btn) { btn.disabled = false; btn.textContent = '📷 Baum-ID per Foto'; }
+          if (btn) { btn.disabled = false; btn.innerHTML = `${svgIcon('camera', 'ui-ico-sm')} <span>ID-Foto</span>`; }
         }
       });
     });
@@ -2538,14 +3383,38 @@
       });
     });
 
+    updateTreesListBar();
     updateOverviewMapButton();
   }
+
+  document.getElementById('btnToggleAllTrees').addEventListener('click', () => {
+    const allCollapsed = state.trees.every(t => !!collapsedTreesById[t.id]);
+    const nextCollapsed = !allCollapsed;
+    state.trees.forEach((t, idx) => {
+      collapsedTreesById[t.id] = nextCollapsed;
+      const card = document.getElementById(`treeCard_${idx}`);
+      if (card) {
+        card.classList.toggle('is-collapsed', nextCollapsed);
+        const header = card.querySelector('.tree-card-header');
+        if (header) header.setAttribute('aria-expanded', String(!nextCollapsed));
+        const toggleBtn = card.querySelector('.btn-tree-toggle');
+        if (toggleBtn) toggleBtn.setAttribute('aria-label', nextCollapsed ? 'Baum ausklappen' : 'Baum einklappen');
+      }
+      if (nextCollapsed) updateTreeSummaryUI(idx);
+    });
+    updateTreesListBar();
+  });
 
   ['kunde', 'datum', 'adresse', 'notizen'].forEach(id => {
     document.getElementById(id).addEventListener('input', (e) => {
       state[id] = e.target.value;
       saveStateDebounced();
     });
+  });
+
+  document.getElementById('transportwegMeter').addEventListener('input', (e) => {
+    state.transportwegMeter = e.target.value;
+    saveStateDebounced();
   });
 
   document.getElementById('gesamtpreis').addEventListener('input', (e) => {
@@ -2571,7 +3440,7 @@
   document.getElementById('arbeitszeitTage').addEventListener('input', (e) => {
     state.arbeitszeitTage = e.target.value;
     updateDaysUnitUI();
-    saveState();
+    saveStateDebounced();
   });
 
   document.getElementById('btnObjektCam').addEventListener('click', () => {
@@ -2593,12 +3462,12 @@
   });
 
   document.getElementById('btnGps').addEventListener('click', () => {
-    const btn = document.getElementById('btnGps');
+    const labelEl = document.getElementById('btnGpsLabel');
     if (!navigator.geolocation) {
       alert('GPS wird von diesem Gerät nicht unterstützt.');
       return;
     }
-    btn.textContent = '⏳ Standort wird ermittelt...';
+    if (labelEl) labelEl.textContent = 'Standort wird ermittelt...';
     navigator.geolocation.getCurrentPosition(async (pos) => {
       const lat = pos.coords.latitude.toFixed(6);
       const lon = pos.coords.longitude.toFixed(6);
@@ -2623,19 +3492,198 @@
         if (!state.adresse) state.adresse = state.gpsCoords;
       }
 
-      btn.textContent = '📍 Standort ermitteln (Google Maps)';
+      if (labelEl) labelEl.textContent = 'Standort ermitteln (Google Maps)';
       saveState();
       renderHeaderFields();
     }, () => {
-      btn.textContent = '📍 Standort ermitteln (Google Maps)';
+      if (labelEl) labelEl.textContent = 'Standort ermitteln (Google Maps)';
       alert('Standort konnte nicht ermittelt werden. Bitte GPS-Berechtigung erlauben.');
     }, { enableHighAccuracy: true, timeout: 12000 });
   });
 
-  document.getElementById('btnAddTree').addEventListener('click', () => {
-    state.trees.push(createEmptyTree());
-    saveState(); renderTrees(); renderPriceSummary();
+  function addNewTree() {
+    flushPendingSave();
+    syncTreeInputsToState();
+    state.trees.forEach(t => { collapsedTreesById[t.id] = true; });
+    const newTree = createEmptyTree();
+    collapsedTreesById[newTree.id] = false;
+    state.trees.push(newTree);
+    saveState();
+    renderTrees();
+    renderPriceSummary();
+    const newIdx = state.trees.length - 1;
+    highlightTreeCard(newIdx);
+    showAppToast(`Baum #${newIdx + 1} hinzugefügt ✓`);
+  }
+
+  function isTreeDataEmpty(t) {
+    if (!t) return true;
+    return !String(t.baumart || '').trim() &&
+      !String(t.durchmesserPreset || '').trim() &&
+      !String(t.durchmesser || '').trim() &&
+      !String(t.zustand || '').trim() &&
+      !String(t.preisProBaum || '').trim() &&
+      (!Array.isArray(t.massnahmen) || t.massnahmen.length === 0) &&
+      (!Array.isArray(t.optionen) || t.optionen.length === 0);
+  }
+
+  function duplicateTree(tIdx) {
+    flushPendingSave();
+    syncTreeInputsToState();
+    const cur = state.trees[tIdx];
+    if (!cur) return;
+
+    // Falls der aktuelle Baum (ab Baum #2) noch leer ist, Daten vom vorherigen Baum direkt hierhin duplizieren
+    if (tIdx > 0 && isTreeDataEmpty(cur)) {
+      const prev = state.trees[tIdx - 1];
+      const clonedData = JSON.parse(JSON.stringify(prev));
+      clonedData.id = cur.id;
+      clonedData.katasterNr = cur.katasterNr || '';
+      clonedData.gpsLat = cur.gpsLat;
+      clonedData.gpsLon = cur.gpsLon;
+      clonedData.fotos = Array.isArray(cur.fotos) ? cur.fotos.slice() : [];
+      state.trees[tIdx] = clonedData;
+
+      openCatsByTree[clonedData.id] = {};
+      MASSNAHMEN_KATEGORIEN.forEach(cat => {
+        if (cat.items.some(m => clonedData.massnahmen.includes(m))) {
+          openCatsByTree[clonedData.id][cat.id] = true;
+        }
+      });
+      collapsedTreesById[clonedData.id] = false;
+      saveState();
+      renderTrees();
+      renderPriceSummary();
+      highlightTreeCard(tIdx);
+      showAppToast(`Baum #${tIdx} in Baum #${tIdx + 1} dupliziert ✓`);
+      return;
+    }
+
+    const clone = JSON.parse(JSON.stringify(cur));
+    clone.id = String(Date.now() + Math.random());
+    clone.katasterNr = '';
+    clone.gpsLat = null;
+    clone.gpsLon = null;
+    clone.fotos = [];
+
+    state.trees.forEach(t => { collapsedTreesById[t.id] = true; });
+    collapsedTreesById[clone.id] = false;
+
+    const newIdx = tIdx + 1;
+    state.trees.splice(newIdx, 0, clone);
+    openCatsByTree[clone.id] = {};
+    MASSNAHMEN_KATEGORIEN.forEach(cat => {
+      if (cat.items.some(m => clone.massnahmen.includes(m))) {
+        openCatsByTree[clone.id][cat.id] = true;
+      }
+    });
+
+    saveState();
+    renderTrees();
+    renderPriceSummary();
+    highlightTreeCard(newIdx);
+    showAppToast(`Baum #${tIdx + 1} dupliziert → Baum #${newIdx + 1} ✓`);
+  }
+
+  const copyMeasuresModal = document.getElementById('copyMeasuresModal');
+  const copyMeasuresListEl = document.getElementById('copyMeasuresList');
+  const copyMeasuresHintEl = document.getElementById('copyMeasuresHint');
+
+  function closeCopyMeasuresModal() {
+    if (copyMeasuresModal) copyMeasuresModal.classList.remove('open');
+  }
+
+  function applyCopiedMeasures(srcIdx, targetIdx) {
+    const src = state.trees[srcIdx];
+    const target = state.trees[targetIdx];
+    if (!src || !target) return;
+
+    target.massnahmen = Array.isArray(src.massnahmen) ? src.massnahmen.slice() : [];
+    target.kroneneinkuerzungMeter = src.kroneneinkuerzungMeter || '';
+    target.totholzAnteil = src.totholzAnteil || '';
+    target.kronensicherungAnzahl = src.kronensicherungAnzahl || 0;
+    target.speziellerAstText = src.speziellerAstText || '';
+    target.speziellerAstMeter = src.speziellerAstMeter || '';
+    target.epsNester = src.epsNester || 0;
+    target.fraesenDurchmesser = src.fraesenDurchmesser || '';
+    target.fraesenOptionen = Array.isArray(src.fraesenOptionen) ? src.fraesenOptionen.slice() : [];
+    target.fraesenAnmerkungen = src.fraesenAnmerkungen || '';
+    target.optionen = Array.isArray(src.optionen) ? src.optionen.slice() : [];
+
+    if (!openCatsByTree[target.id]) openCatsByTree[target.id] = {};
+    MASSNAHMEN_KATEGORIEN.forEach(cat => {
+      if (cat.items.some(m => target.massnahmen.includes(m))) {
+        openCatsByTree[target.id][cat.id] = true;
+      }
+    });
+
+    collapsedTreesById[target.id] = false;
+    saveState();
+    renderTrees();
+    closeCopyMeasuresModal();
+    highlightTreeCard(targetIdx);
+    showAppToast(`Maßnahmen von Baum #${srcIdx + 1} übernommen ✓`);
+  }
+
+  function handleCopyMeasures(targetIdx) {
+    flushPendingSave();
+    syncTreeInputsToState();
+    const candidates = [];
+    state.trees.forEach((t, idx) => {
+      if (idx === targetIdx) return;
+      const hasMeas = Array.isArray(t.massnahmen) && t.massnahmen.length > 0;
+      const hasOpt = Array.isArray(t.optionen) && t.optionen.length > 0;
+      if (hasMeas || hasOpt) candidates.push({ tree: t, idx });
+    });
+
+    if (candidates.length === 0) {
+      showAppToast('Kein anderer Baum mit Maßnahmen vorhanden');
+      return;
+    }
+
+    if (candidates.length === 1) {
+      applyCopiedMeasures(candidates[0].idx, targetIdx);
+      return;
+    }
+
+    // Sort so the immediately preceding tree appears first
+    candidates.sort((a, b) => {
+      if (a.idx === targetIdx - 1) return -1;
+      if (b.idx === targetIdx - 1) return 1;
+      return b.idx - a.idx;
+    });
+
+    copyMeasuresHintEl.textContent = `Maßnahmen in Baum #${targetIdx + 1} übernehmen von:`;
+    copyMeasuresListEl.innerHTML = '';
+    candidates.forEach(({ tree, idx }) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'picker-item' + (idx === targetIdx - 1 ? ' selected' : '');
+      const art = getTreeArtDisplay(tree);
+      const meas = getTreeMeasuresSummary(tree);
+      const opts = Array.isArray(tree.optionen) && tree.optionen.length ? tree.optionen.join(', ') : '';
+      const sub = [meas, opts].filter(Boolean).join(' · ');
+      btn.innerHTML = `
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:1.02rem;font-weight:700;">Baum #${idx + 1} · ${escapeHtml(art)}</div>
+          ${sub ? `<div class="picker-item-sub" style="margin-top:3px;white-space:normal;">${escapeHtml(sub)}</div>` : ''}
+        </div>
+        <span style="flex-shrink:0;margin-left:8px;">✓</span>
+      `;
+      btn.addEventListener('click', () => applyCopiedMeasures(idx, targetIdx));
+      copyMeasuresListEl.appendChild(btn);
+    });
+    copyMeasuresModal.classList.add('open');
+    copyMeasuresListEl.scrollTop = 0;
+  }
+
+  document.getElementById('btnCloseCopyMeasures').addEventListener('click', closeCopyMeasuresModal);
+  copyMeasuresModal.addEventListener('click', (e) => {
+    if (e.target === copyMeasuresModal) closeCopyMeasuresModal();
   });
+
+  document.getElementById('btnAddTree').addEventListener('click', addNewTree);
+  document.getElementById('btnBottomAddTree').addEventListener('click', addNewTree);
 
   document.getElementById('btnOverviewMap').addEventListener('click', () => {
     openOverviewMap();
@@ -2652,9 +3700,10 @@
     });
   });
 
-  // --- Besichtigungs-Archiv (IndexedDB mit Fallback auf localStorage) ---
+  // --- Besichtigungs-Archiv & Entwurfs-Backup (IndexedDB mit Fallback auf localStorage) ---
   const ARCHIVE_DB_NAME = 'baumpflege_archiv_db';
   const ARCHIVE_STORE_NAME = 'besichtigungen';
+  const DRAFT_STORE_NAME = 'drafts';
   const ARCHIVE_FALLBACK_KEY = 'baumpflege_archiv_fallback_v1';
 
   const ArchiveStore = {
@@ -2666,11 +3715,14 @@
       }
       this._dbPromise = new Promise((resolve, reject) => {
         try {
-          const req = indexedDB.open(ARCHIVE_DB_NAME, 1);
+          const req = indexedDB.open(ARCHIVE_DB_NAME, 2);
           req.onupgradeneeded = (ev) => {
             const db = ev.target.result;
             if (!db.objectStoreNames.contains(ARCHIVE_STORE_NAME)) {
               db.createObjectStore(ARCHIVE_STORE_NAME, { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains(DRAFT_STORE_NAME)) {
+              db.createObjectStore(DRAFT_STORE_NAME, { keyPath: 'id' });
             }
           };
           req.onsuccess = () => resolve(req.result);
@@ -2681,6 +3733,33 @@
         }
       });
       return this._dbPromise;
+    },
+    async saveDraft(draftState, updatedAt = Date.now()) {
+      try {
+        const db = await this._openDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(DRAFT_STORE_NAME, 'readwrite');
+          tx.objectStore(DRAFT_STORE_NAME).put({ id: 'active_draft', updatedAt, state: draftState });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    async loadDraft() {
+      try {
+        const db = await this._openDb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(DRAFT_STORE_NAME, 'readonly');
+          const req = tx.objectStore(DRAFT_STORE_NAME).get('active_draft');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return null;
+      }
     },
     _readFallback() {
       try {
@@ -2766,6 +3845,8 @@
         String(s.gpsCoords || '').trim() || String(s.gesamtpreis || '').trim()) return true;
     if (Array.isArray(s.objektFotos) && s.objektFotos.length > 0) return true;
     if (Array.isArray(s.entsorgung) && s.entsorgung.length > 0) return true;
+    if (String(s.transportwegMeter || '').trim()) return true;
+    if (Array.isArray(s.transportwegBedingungen) && s.transportwegBedingungen.length > 0) return true;
     if (Array.isArray(s.equipment) && s.equipment.length > 0) return true;
     if ((s.kletterer || 0) > 0 || (s.bodenmaenner || 0) > 0) return true;
     if (!Array.isArray(s.trees)) return false;
@@ -2797,19 +3878,20 @@
   }
 
   async function updateArchiveCountBadge() {
-    const btn = document.getElementById('btnArchiveOpen');
-    if (!btn) return;
+    const labelEl = document.getElementById('archiveOpenLabel');
+    if (!labelEl) return;
     try {
       const list = await ArchiveStore.getAll();
-      btn.textContent = list.length > 0 ? `📁 Besichtigungen (${list.length})` : '📁 Besichtigungen';
+      labelEl.textContent = list.length > 0 ? `Besichtigungen (${list.length})` : 'Besichtigungen';
     } catch (e) {
-      btn.textContent = '📁 Besichtigungen';
+      labelEl.textContent = 'Besichtigungen';
     }
   }
 
   async function archiveCurrentInspection(options = {}) {
     flushPendingSave();
     syncHeaderInputsToState();
+    syncTreeInputsToState();
     if (options.onlyIfNotEmpty && !hasInspectionContent(state)) return false;
 
     if (!state.archiveId) {
@@ -2838,7 +3920,8 @@
       saveState();
       await updateArchiveCountBadge();
       if (!options.silent) {
-        showStatusBadge('Zwischengespeichert ✓', 2000);
+        showStatusBadge('Im Archiv ✓', 2000);
+        showAppToast('Als Eintrag im Archiv gesichert ✓');
       }
       return true;
     } catch (err) {
@@ -2877,7 +3960,7 @@
       archiveListEl.innerHTML = `<div class="picker-empty">${
         cachedArchiveEntries.length
           ? 'Keine passende Besichtigung gefunden.'
-          : 'Noch keine Besichtigungen zwischengespeichert. Tippe oben auf „💾 Zwischenspeichern“.'
+          : 'Noch keine Besichtigungen im Archiv. Tippe oben auf „Ins Archiv“.'
       }</div>`;
       return;
     }
@@ -2887,7 +3970,7 @@
       const card = document.createElement('div');
       card.className = 'archive-card' + (isActive ? ' is-active' : '');
       const titleText = item.kunde || 'Ohne Kundennamen';
-      const addrHtml = item.adresse ? `<div class="archive-card-addr">📍 ${escapeHtml(item.adresse)}</div>` : '';
+      const addrHtml = item.adresse ? `<div class="archive-card-addr">${svgIcon('pin', 'ui-ico-sm')} ${escapeHtml(item.adresse)}</div>` : '';
       const timeLabel = formatArchiveTime(item.updatedAt);
 
       card.innerHTML = `
@@ -2897,10 +3980,10 @@
         </div>
         ${addrHtml}
         <div class="archive-meta">
-          <span class="archive-meta-pill">📅 ${escapeHtml(item.datum || '-')}</span>
-          <span class="archive-meta-pill">🌳 ${item.treeCount || 1} ${(item.treeCount || 1) === 1 ? 'Baum' : 'Bäume'}</span>
-          <span class="archive-meta-pill">🗺️ ${item.placedCount || 0}/${item.treeCount || 1}</span>
-          ${item.photoCount ? `<span class="archive-meta-pill">📸 ${item.photoCount}</span>` : ''}
+          <span class="archive-meta-pill">${svgIcon('calendar', 'ui-ico-sm')} ${escapeHtml(item.datum || '-')}</span>
+          <span class="archive-meta-pill">${item.treeCount || 1} ${(item.treeCount || 1) === 1 ? 'Baum' : 'Bäume'}</span>
+          <span class="archive-meta-pill">${svgIcon('map', 'ui-ico-sm')} ${item.placedCount || 0}/${item.treeCount || 1}</span>
+          ${item.photoCount ? `<span class="archive-meta-pill">${svgIcon('camera', 'ui-ico-sm')} ${item.photoCount}</span>` : ''}
           ${timeLabel ? `<span>Gespeichert: ${escapeHtml(timeLabel)}</span>` : ''}
         </div>
         <div class="archive-actions">
@@ -2924,6 +4007,7 @@
         }
         state = normalizeState(entry.state);
         state.archiveId = entry.id;
+        Object.keys(collapsedTreesById).forEach(k => delete collapsedTreesById[k]);
         saveState();
         renderHeaderFields();
         renderTrees();
@@ -2966,13 +4050,13 @@
 
   document.getElementById('btnArchiveSave').addEventListener('click', async () => {
     const btn = document.getElementById('btnArchiveSave');
+    const labelEl = document.getElementById('archiveSaveLabel');
     btn.disabled = true;
     const ok = await archiveCurrentInspection({ silent: false });
     btn.disabled = false;
-    if (ok) {
-      const prev = btn.textContent;
-      btn.textContent = '💾 Gespeichert ✓';
-      setTimeout(() => { btn.textContent = prev; }, 1400);
+    if (ok && labelEl) {
+      labelEl.textContent = 'Im Archiv ✓';
+      setTimeout(() => { labelEl.textContent = 'Ins Archiv'; }, 1500);
     }
   });
   document.getElementById('btnArchiveOpen').addEventListener('click', openArchiveModal);
@@ -3001,6 +4085,7 @@
       wasArchived = await archiveCurrentInspection({ silent: true, onlyIfNotEmpty: true });
     } catch (e) {}
     state = createDefaultState();
+    Object.keys(collapsedTreesById).forEach(k => delete collapsedTreesById[k]);
     saveState();
     renderHeaderFields();
     renderTrees();
@@ -3017,6 +4102,10 @@
   const mapSubEl = document.getElementById('mapModalSub');
   const mapMissingBarEl = document.getElementById('mapMissingBar');
   const mapHintBannerEl = document.getElementById('mapHintBanner');
+  const mapSelectedBarEl = document.getElementById('mapSelectedBar');
+  const mapSelectedTitleEl = document.getElementById('mapSelectedTitle');
+  const mapSelectedMetaEl = document.getElementById('mapSelectedMeta');
+  const btnMapSelectedEditEl = document.getElementById('btnMapSelectedEdit');
   const mapCoordsDisplayEl = document.getElementById('mapCoordsDisplay');
   const mapSingleActionsEl = document.getElementById('mapSingleActions');
   const mapOverviewActionsEl = document.getElementById('mapOverviewActions');
@@ -3039,7 +4128,61 @@
   let mapDragEnabled = false;
   let mapOverviewMarkers = [];
   let mapPlacingTreeIdx = null;
+  let mapSelectedTreeIdx = null;
   let mapToastTimer = null;
+
+  function hideMapSelectedBar() {
+    mapSelectedTreeIdx = null;
+    if (mapSelectedBarEl) mapSelectedBarEl.classList.remove('visible');
+    if (leafletMap) setTimeout(() => leafletMap.invalidateSize(), 50);
+  }
+
+  function showMapSelectedBar(idx) {
+    const tree = state.trees[idx];
+    if (!tree || !mapSelectedBarEl) return;
+    mapSelectedTreeIdx = idx;
+    const art = getTreeArtDisplay(tree);
+    const kat = String(tree.katasterNr || '').trim();
+    const meas = getTreeMeasuresSummary(tree);
+    mapSelectedTitleEl.textContent = `Baum #${idx + 1} · ${art}`;
+    const metaParts = [];
+    if (kat) metaParts.push(`Kat. ${kat}`);
+    if (meas) metaParts.push(meas);
+    const c = getTreeCoords(tree);
+    if (!metaParts.length && c) metaParts.push(`${c.lat.toFixed(5)}, ${c.lon.toFixed(5)}`);
+    mapSelectedMetaEl.textContent = metaParts.join(' · ') || 'Antippen zum Bearbeiten';
+    mapSelectedBarEl.classList.add('visible');
+    if (leafletMap) setTimeout(() => leafletMap.invalidateSize(), 50);
+  }
+
+  function jumpToTreeFromMap(tIdx) {
+    const tree = state.trees[tIdx];
+    if (!tree) return;
+    closeMapModal();
+    collapsedTreesById[tree.id] = false;
+    let card = document.getElementById(`treeCard_${tIdx}`);
+    if (!card) {
+      renderTrees();
+      card = document.getElementById(`treeCard_${tIdx}`);
+    } else {
+      card.classList.remove('is-collapsed');
+      const header = card.querySelector('.tree-card-header');
+      if (header) header.setAttribute('aria-expanded', 'true');
+      const toggleBtn = card.querySelector('.btn-tree-toggle');
+      if (toggleBtn) toggleBtn.setAttribute('aria-label', 'Baum einklappen');
+      updateTreesListBar();
+    }
+    if (card) {
+      setTimeout(() => {
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        card.classList.remove('tree-card-highlight');
+        void card.offsetWidth;
+        card.classList.add('tree-card-highlight');
+        clearTimeout(card._hlTimer);
+        card._hlTimer = setTimeout(() => card.classList.remove('tree-card-highlight'), 2200);
+      }, 60);
+    }
+  }
 
   function showMapToast(msg) {
     if (!mapToastEl) return;
@@ -3153,6 +4296,8 @@
           renderOverviewMapContents(false);
           showMapToast(`Baum #${idx + 1} platziert ✓`);
         }
+      } else if (mapMode === 'overview') {
+        hideMapSelectedBar();
       }
     });
 
@@ -3161,7 +4306,7 @@
 
   function updateSingleCoordsFooter() {
     if (mapSinglePendingLat !== null && mapSinglePendingLon !== null) {
-      mapCoordsDisplayEl.textContent = `📍 ${mapSinglePendingLat.toFixed(6)}, ${mapSinglePendingLon.toFixed(6)}`;
+      mapCoordsDisplayEl.textContent = `Koordinaten: ${mapSinglePendingLat.toFixed(6)}, ${mapSinglePendingLon.toFixed(6)}`;
       btnMapApplyEl.disabled = false;
     } else {
       mapCoordsDisplayEl.textContent = 'Tippe auf die Karte, um den Standort zu setzen';
@@ -3205,6 +4350,7 @@
     mapModalEl.classList.remove('open');
     document.body.style.overflow = '';
     mapPlacingTreeIdx = null;
+    hideMapSelectedBar();
   }
 
   function openSingleTreeMap(tIdx) {
@@ -3216,6 +4362,7 @@
     mapSinglePendingLon = null;
     mapSingleMarker = null;
     mapPlacingTreeIdx = null;
+    hideMapSelectedBar();
 
     mapTitleEl.textContent = `Baum #${tIdx + 1} positionieren`;
     mapSubEl.textContent = getTreeMapShortLabel(tree) || 'Tippen oder Marker ziehen';
@@ -3278,7 +4425,7 @@
       leafletMap.setView([51.1657, 10.4515], 6);
       updateSingleCoordsFooter();
       if (navigator.geolocation) {
-        mapCoordsDisplayEl.textContent = '⏳ Ermittle Gerätestandort... (oder direkt auf Karte tippen)';
+        mapCoordsDisplayEl.textContent = 'Ermittle Gerätestandort... (oder direkt auf Karte tippen)';
         navigator.geolocation.getCurrentPosition((pos) => {
           if (!mapModalEl.classList.contains('open') || mapMode !== 'single' || mapSingleTreeIdx !== tIdx) return;
           if (mapSinglePendingLat !== null) return; // User already tapped manually
@@ -3298,9 +4445,9 @@
   function updateDragToggleUI() {
     if (!btnMapDragToggleEl) return;
     btnMapDragToggleEl.classList.toggle('active', mapDragEnabled);
-    btnMapDragToggleEl.textContent = mapDragEnabled
-      ? '✋ Pins verschieben: An'
-      : '📌 Pins verschieben: Aus';
+    btnMapDragToggleEl.innerHTML = mapDragEnabled
+      ? `${svgIcon('move', 'ui-ico-sm')}<span>Pins verschieben: An</span>`
+      : `${svgIcon('lock', 'ui-ico-sm')}<span>Pins verschieben: Aus</span>`;
   }
 
   function renderMissingTreesBar() {
@@ -3369,12 +4516,25 @@
       }).addTo(mapMarkersLayer);
 
       const buildPopupHtml = (la, lo) => {
-        const art = tree.baumart === 'Sonstige' ? (tree.baumartSonstige || 'Sonstige') : (tree.baumart || 'Baumart nicht gewählt');
+        const art = getTreeArtDisplay(tree);
         const kat = String(tree.katasterNr || '').trim();
-        return `<strong>Baum #${idx + 1}</strong><br>${escapeHtml(art)}${kat ? `<br>Kataster-Nr.: ${escapeHtml(kat)}` : ''}<br><small>${la.toFixed(6)}, ${lo.toFixed(6)}</small>`;
+        const meas = getTreeMeasuresSummary(tree);
+        const shortMeas = meas.length > 52 ? meas.slice(0, 50) + '…' : meas;
+        return `
+          <div style="min-width:165px;">
+            <strong>Baum #${idx + 1}</strong> · ${escapeHtml(art)}
+            ${kat ? `<br><span style="font-size:0.84em;color:#334155;">Kataster-Nr.: ${escapeHtml(kat)}</span>` : ''}
+            ${shortMeas ? `<br><span style="font-size:0.84em;color:#334155;">${escapeHtml(shortMeas)}</span>` : ''}
+            <br><small style="color:#64748b;">${la.toFixed(6)}, ${lo.toFixed(6)}</small>
+            <button type="button" class="map-popup-edit-btn" data-map-edit-tree="${idx}">${svgIcon('edit', 'ui-ico-sm')}<span>Eintrag anpassen</span></button>
+          </div>
+        `;
       };
 
-      marker.bindPopup(buildPopupHtml(lat, lon));
+      marker.bindPopup(buildPopupHtml(lat, lon), { maxWidth: 250 });
+      marker.on('click', () => {
+        showMapSelectedBar(idx);
+      });
       marker.on('dragend', () => {
         const ll = marker.getLatLng();
         const newLat = Number(ll.lat.toFixed(6));
@@ -3384,6 +4544,7 @@
         saveState();
         updateTreeGpsUI(idx);
         marker.setPopupContent(buildPopupHtml(newLat, newLon));
+        if (mapSelectedTreeIdx === idx) showMapSelectedBar(idx);
         showMapToast('Position aktualisiert ✓');
       });
 
@@ -3422,6 +4583,7 @@
     mapMode = 'overview';
     mapDragEnabled = false; // Standardmäßig Aus zum Schutz vor versehentlichem Verschieben
     mapPlacingTreeIdx = null;
+    hideMapSelectedBar();
     updateDragToggleUI();
 
     mapTitleEl.textContent = 'Gesamtkarte Projekt';
@@ -3440,12 +4602,40 @@
   document.getElementById('btnMapCancel').addEventListener('click', closeMapModal);
   document.getElementById('btnMapDone').addEventListener('click', closeMapModal);
 
+  btnMapSelectedEditEl.addEventListener('click', () => {
+    if (mapSelectedTreeIdx !== null) {
+      jumpToTreeFromMap(mapSelectedTreeIdx);
+    }
+  });
+
+  document.getElementById('leafletMap').addEventListener('click', (e) => {
+    const editBtn = e.target && e.target.closest ? e.target.closest('[data-map-edit-tree]') : null;
+    if (editBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const idx = Number(editBtn.dataset.mapEditTree);
+      if (Number.isInteger(idx) && state.trees[idx]) {
+        jumpToTreeFromMap(idx);
+      }
+    }
+  });
+
   btnMapApplyEl.addEventListener('click', () => {
-    if (mapMode !== 'single' || mapSinglePendingLat === null || mapSinglePendingLon === null) return;
+    if (mapMode !== 'single') return;
+    let finalLat = mapSinglePendingLat;
+    let finalLon = mapSinglePendingLon;
+    if (mapSingleMarker) {
+      const ll = mapSingleMarker.getLatLng();
+      if (ll && Number.isFinite(ll.lat) && Number.isFinite(ll.lng)) {
+        finalLat = Number(ll.lat.toFixed(6));
+        finalLon = Number(ll.lng.toFixed(6));
+      }
+    }
+    if (finalLat === null || finalLon === null || !Number.isFinite(finalLat) || !Number.isFinite(finalLon)) return;
     const tree = state.trees[mapSingleTreeIdx];
     if (tree) {
-      tree.gpsLat = Number(mapSinglePendingLat.toFixed(6));
-      tree.gpsLon = Number(mapSinglePendingLon.toFixed(6));
+      tree.gpsLat = Number(finalLat.toFixed(6));
+      tree.gpsLon = Number(finalLon.toFixed(6));
       saveState();
       updateTreeGpsUI(mapSingleTreeIdx);
     }
@@ -3465,7 +4655,7 @@
       showMapToast('GPS nicht verfügbar');
       return;
     }
-    showMapToast('⏳ Ermittle Standort...');
+    showMapToast('Ermittle Standort...');
     navigator.geolocation.getCurrentPosition((pos) => {
       if (!leafletMap) return;
       const lat = Number(pos.coords.latitude.toFixed(6));
@@ -3553,6 +4743,7 @@
             const labelSpan = trigger.querySelector('span');
             if (labelSpan) labelSpan.textContent = opt;
           }
+          updateTreeSummaryUI(activeBaumartTreeIdx);
         }
       });
       baumartListEl.appendChild(btn);
@@ -3645,28 +4836,49 @@
     const nEl = document.getElementById('notizen');
     const gEl = document.getElementById('gesamtpreis');
     const tEl = document.getElementById('arbeitszeitTage');
+    const twEl = document.getElementById('transportwegMeter');
     if (kEl) state.kunde = kEl.value;
     if (dEl && dEl.value) state.datum = dEl.value;
     if (aEl) state.adresse = aEl.value;
     if (nEl) state.notizen = nEl.value;
     if (gEl) state.gesamtpreis = gEl.value;
     if (tEl) state.arbeitszeitTage = tEl.value;
+    if (twEl) state.transportwegMeter = twEl.value;
+  }
+
+  function syncTreeInputsToState() {
+    const container = document.getElementById('treesContainer');
+    if (!container) return;
+    container.querySelectorAll('[data-tree][data-field]').forEach(el => {
+      const idx = Number(el.dataset.tree);
+      const field = el.dataset.field;
+      if (state.trees[idx] && field) {
+        state.trees[idx][field] = el.value;
+      }
+    });
   }
 
   function getFileBaseName() {
     syncHeaderInputsToState();
-    const cleanFilePart = (s) => (s || '').trim()
+    const cleanPart = (s, maxLen = 40) => String(s || '')
+      .trim()
       .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
-      .replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ß/g, 'ss')
-      .replace(/[^a-zA-Z0-9\- ]/g, '').trim().replace(/\s+/g, '-').slice(0, 40);
-    const kundePart = cleanFilePart(state.kunde);
-    const adressePart = cleanFilePart(state.adresse);
-    const datumPart = state.datum || todayISO();
-    const parts = [kundePart, adressePart, datumPart].filter(Boolean);
-    if (!kundePart && !adressePart) {
-      return `Baumpflege_Besichtigung_${datumPart}`;
-    }
-    return parts.join('_');
+      .replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue')
+      .replace(/ß/g, 'ss')
+      .replace(/[^a-zA-Z0-9]+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, maxLen)
+      .replace(/-$/g, '');
+
+    const rawDate = String(state.datum || '').trim();
+    const datumPart = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : todayISO();
+    const kundePart = cleanPart(state.kunde, 36);
+    const strasseRaw = String(state.adresse || '').split(',')[0] || '';
+    const strassePart = cleanPart(strasseRaw, 36);
+    const middlePart = [kundePart, strassePart].filter(Boolean).join('-');
+
+    return [datumPart, middlePart, 'Baumpflege'].filter(Boolean).join('_');
   }
 
   function latLonToWorldPx(lat, lon, zoom) {
@@ -3708,7 +4920,8 @@
 
     let zoom = 18;
     if (markedTrees.length > 1) {
-      for (let z = 18; z >= 13; z--) {
+      zoom = 2;
+      for (let z = 18; z >= 2; z--) {
         const pts = markedTrees.map(m => latLonToWorldPx(m.lat, m.lon, z));
         const xs = pts.map(p => p.x);
         const ys = pts.map(p => p.y);
@@ -4121,7 +5334,9 @@
   }
 
   async function generatePdfBlob() {
+    flushPendingSave();
     syncHeaderInputsToState();
+    syncTreeInputsToState();
 
     const PAGE_W = 595;
     const PAGE_H = 842;
@@ -4178,13 +5393,14 @@
         ? (tb.count > 1 ? `${tb.count} × ${formatEuro(tb.unit)} = ${formatEuro(tb.subtotal)}` : formatEuro(tb.subtotal))
         : '';
 
-      if (t.gpsLat !== null && t.gpsLon !== null) {
+      const coords = getTreeCoords(t);
+      if (coords) {
         markedTrees.push({
           treeNumber: i + 1,
           artLabel,
           katasterNr: String(t.katasterNr || '').trim(),
-          lat: Number(t.gpsLat),
-          lon: Number(t.gpsLon)
+          lat: coords.lat,
+          lon: coords.lon
         });
       }
 
@@ -4193,6 +5409,9 @@
       metaPairs.push({ label: 'Durchmesser (BHD)', value: formatDurchmesser(t) });
       if (String(t.katasterNr || '').trim()) {
         metaPairs.push({ label: 'Kataster-Nr.', value: String(t.katasterNr).trim() });
+      }
+      if (coords) {
+        metaPairs.push({ label: 'Standort (GPS)', value: `${coords.lat.toFixed(6)}, ${coords.lon.toFixed(6)}` });
       }
       if (Array.isArray(t.optionen) && t.optionen.length) {
         metaPairs.push({ label: 'Zusatz / Bedarf', value: t.optionen.join(', ') });
@@ -4228,16 +5447,21 @@
 
     // 3. Ressourcen, Entsorgung & Equipment
     blocks.push({ type: 'section', title: '3. RESSOURCEN, ENTSORGUNG & EQUIPMENT' });
-    blocks.push({
-      type: 'kvCard',
-      rows: [
-        { label: 'Personal', value: `${state.kletterer} Kletterer, ${state.bodenmaenner} Bodenmänner` },
-        { label: 'Geschätzte Arbeitszeit', value: formatArbeitszeitLabel() },
-        { label: 'Erschwerter Transportweg', value: state.transportweg || 'Nein' },
-        { label: 'Entsorgung', value: state.entsorgung.length ? state.entsorgung.join(', ') : '-' },
-        { label: 'Maschinen / Equipment', value: state.equipment.length ? state.equipment.join(', ') : '-' }
-      ]
-    });
+    const resRows = [
+      { label: 'Personal', value: `${state.kletterer} Kletterer, ${state.bodenmaenner} Bodenmänner` },
+      { label: 'Geschätzte Arbeitszeit', value: formatArbeitszeitLabel() },
+      { label: 'Entsorgung', value: state.entsorgung.length ? state.entsorgung.join(', ') : '-' }
+    ];
+    const twMeterClean = String(state.transportwegMeter || '').trim();
+    const twBedList = Array.isArray(state.transportwegBedingungen) ? state.transportwegBedingungen.filter(Boolean) : [];
+    const twParts = [];
+    if (twMeterClean) twParts.push(`${twMeterClean} m`);
+    if (twBedList.length) twParts.push(twBedList.join(', '));
+    if (twParts.length) {
+      resRows.push({ label: 'Transportweg (Entsorgung)', value: twParts.join('  •  ') });
+    }
+    resRows.push({ label: 'Maschinen / Equipment', value: state.equipment.length ? state.equipment.join(', ') : '-' });
+    blocks.push({ type: 'kvCard', rows: resRows });
 
     // 4. Preisübersicht (optional)
     if (pricing.hasAnyPrice) {
@@ -4588,8 +5812,14 @@
     const btnShare = document.getElementById('btnShare');
     btnPrint.disabled = busy;
     btnShare.disabled = busy;
-    btnPrint.textContent = busy ? '⏳ Erstelle PDF...' : '📄 PDF speichern';
-    btnShare.textContent = busy ? '⏳ Bitte warten...' : '📤 PDF teilen';
+    const pIcon = btnPrint.querySelector('.bb-icon');
+    const pLabel = btnPrint.querySelector('.bb-label');
+    const sIcon = btnShare.querySelector('.bb-icon');
+    const sLabel = btnShare.querySelector('.bb-label');
+    if (pIcon) pIcon.innerHTML = busy ? svgIcon('spinner', 'ui-ico-spin') : svgIcon('download');
+    if (pLabel) pLabel.textContent = busy ? 'Erstelle...' : 'PDF speichern';
+    if (sIcon) sIcon.innerHTML = busy ? svgIcon('spinner', 'ui-ico-spin') : svgIcon('share');
+    if (sLabel) sLabel.textContent = busy ? 'Warten...' : 'PDF teilen';
   }
 
   document.getElementById('btnPrint').addEventListener('click', async () => {
@@ -4678,6 +5908,24 @@
   renderBottomSections();
   updateOverviewMapButton();
   updateArchiveCountBadge();
+  showStatusBadge(getIdleStatusText(), 0);
+
+  // Entwurfs-Wiederherstellung aus IndexedDB, falls localStorage zuvor voll/geleert war
+  (async function restoreDraftFromIdbIfNewer() {
+    try {
+      const idbDraft = await ArchiveStore.loadDraft();
+      if (!idbDraft || !idbDraft.state) return;
+      const lsTs = Number(localStorage.getItem(DRAFT_TS_KEY) || 0);
+      if ((idbDraft.updatedAt || 0) > lsTs) {
+        state = normalizeState(idbDraft.state);
+        renderHeaderFields();
+        renderTrees();
+        renderBottomSections();
+        updateOverviewMapButton();
+        showStatusBadge('Entwurf geladen ✓', 1800);
+      }
+    } catch (e) {}
+  })();
 })();
 </script>
 </body>

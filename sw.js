@@ -1,4 +1,5 @@
-const CACHE_NAME = 'baumpflege-pwa-v25';
+const APP_VERSION = 'v30';
+const CACHE_NAME = 'baumpflege-pwa-' + APP_VERSION;
 const ASSETS = [
   './',
   './index.html',
