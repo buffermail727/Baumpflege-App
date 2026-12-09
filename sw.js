@@ -1,5 +1,13 @@
-const CACHE_NAME = 'baumpflege-pwa-v23';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'baumpflege-pwa-v25';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css',
+  'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
@@ -16,7 +24,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
+  const isCachedAsset = ASSETS.includes(event.request.url);
+  if (url.origin !== self.location.origin && !isCachedAsset) return;
   event.respondWith(
     fetch(event.request).then((res) => {
       if (res && res.status === 200) {
@@ -24,6 +33,6 @@ self.addEventListener('fetch', (event) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
       }
       return res;
-    }).catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+    }).catch(() => caches.match(event.request).then((cached) => cached || (isCachedAsset ? Response.error() : caches.match('./index.html'))))
   );
 });

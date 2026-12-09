@@ -11,6 +11,8 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
     :root {
       --primary: #14532d;
@@ -579,6 +581,25 @@
       border-color: var(--primary);
       color: var(--primary);
     }
+    .btn-tree-map {
+      flex: 0 0 auto;
+      height: 46px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .btn-tree-map:active { background: var(--primary-soft); }
     .btn-tree-gps-clear {
       padding: 0 11px;
       border-radius: var(--radius-sm);
@@ -607,7 +628,7 @@
       flex: 0 0 auto;
     }
     .gps-col {
-      flex: 1 1 170px;
+      flex: 1 1 250px;
       min-width: 0;
     }
 
@@ -831,6 +852,431 @@
     .modal h3 { margin: 0 0 8px 0; font-size: 1.12rem; color: var(--text); }
     .modal p { margin: 0 0 18px 0; font-size: 0.96rem; color: var(--muted); }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+    /* Archive Toolbar & Bottom-Sheet */
+    .archive-toolbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+    .archive-toolbar .btn {
+      padding: 11px 10px;
+      font-size: 0.92rem;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .archive-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .archive-card.is-active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .archive-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .archive-card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .archive-active-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .archive-card-addr {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+      word-break: break-word;
+    }
+    .archive-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .archive-meta-pill {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .archive-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .archive-actions .btn {
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+
+    /* Trees Action Row (+ Baum & Gesamtkarte) */
+    .trees-action-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .btn-overview-map {
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+      border: 1.5px solid var(--primary);
+      padding: 14px 15px;
+      font-size: 1.02rem;
+    }
+    .btn-overview-map:active { background: var(--primary-light); }
+
+    /* Fullscreen Mobile Leaflet Map Modal */
+    .map-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: #0f172a;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+    }
+    .map-modal.open { display: flex; }
+    .map-modal-header {
+      background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      z-index: 5;
+    }
+    .map-modal-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+    .map-modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .map-modal-sub {
+      font-size: 0.74rem;
+      color: rgba(209, 250, 229, 0.92);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .map-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .map-layer-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 2px;
+    }
+    .map-layer-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.9);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .map-layer-btn.active {
+      background: #fff;
+      color: var(--primary-deep);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .map-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .map-missing-bar {
+      display: none;
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      padding: 8px 12px;
+      gap: 7px;
+      align-items: center;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      flex-shrink: 0;
+      z-index: 4;
+    }
+    .map-missing-bar.visible { display: flex; }
+    .map-missing-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #92400e;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .map-missing-chip {
+      border: 1.5px solid #f59e0b;
+      background: #fff;
+      color: #92400e;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .map-missing-chip.selected {
+      background: #d97706;
+      border-color: #b45309;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.3);
+    }
+    .map-hint-banner {
+      display: none;
+      background: #ecfdf5;
+      border-bottom: 1px solid #a7f3d0;
+      color: var(--primary-deep);
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      flex-shrink: 0;
+      z-index: 4;
+    }
+    .map-hint-banner.visible { display: block; }
+    .map-canvas-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: #dbe7df;
+    }
+    #leafletMap {
+      width: 100%;
+      height: 100%;
+    }
+    .map-fallback-msg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 500;
+      background: #eef4f0;
+      color: var(--text-secondary);
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 600;
+    }
+    .map-fallback-msg.visible { display: flex; }
+    .map-locate-btn {
+      position: absolute;
+      right: 12px;
+      bottom: 18px;
+      z-index: 450;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--primary-deep);
+      font-size: 1.3rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-locate-btn:active { transform: scale(0.95); }
+    .map-toast {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(12px);
+      z-index: 460;
+      background: rgba(15, 61, 40, 0.94);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .map-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .map-offline-pill {
+      display: none;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 450;
+      background: rgba(15, 23, 42, 0.84);
+      color: #fef3c7;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .map-offline-pill.visible { display: block; }
+    .map-modal-footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex-shrink: 0;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
+      z-index: 5;
+    }
+    .map-coords-bar {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-deep);
+      text-align: center;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-light);
+      border-radius: 9px;
+      padding: 6px 10px;
+    }
+    .map-footer-actions {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .map-footer-actions .btn {
+      min-height: 48px;
+      font-size: 0.96rem;
+      padding: 11px 12px;
+    }
+    .btn-drag-toggle {
+      flex: 1.4;
+      border: 1.5px solid var(--border-strong);
+      background: #f8faf9;
+      color: var(--text);
+    }
+    .btn-drag-toggle.active {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.22);
+    }
+
+    /* Custom Leaflet Numbered Tree Markers */
+    .tree-pin-icon {
+      background: transparent;
+      border: none;
+    }
+    .tree-pin-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+    }
+    .tree-pin-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #dc2626;
+      border: 3px solid #fff;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
+      line-height: 1;
+    }
+    .tree-pin-wrap.is-draggable .tree-pin-dot {
+      box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.48), 0 4px 12px rgba(0, 0, 0, 0.45);
+      background: #b91c1c;
+    }
+    .tree-pin-wrap.is-ref .tree-pin-dot {
+      width: 26px;
+      height: 26px;
+      font-size: 0.76rem;
+      background: rgba(51, 65, 85, 0.85);
+      border-width: 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+    .tree-pin-label {
+      margin-top: 2px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      border: 1.5px solid #dc2626;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      max-width: 130px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+    .tree-pin-wrap.is-ref .tree-pin-label {
+      border-color: #64748b;
+      color: #334155;
+      font-size: 0.68rem;
+      opacity: 0.88;
+    }
   </style>
 </head>
 <body>
@@ -859,6 +1305,12 @@
 </div>
 
 <main>
+  <!-- Archiv-Schnellleiste -->
+  <div class="archive-toolbar">
+    <button type="button" class="btn btn-outline" id="btnArchiveSave">💾 Zwischenspeichern</button>
+    <button type="button" class="btn btn-outline" id="btnArchiveOpen">📁 Besichtigungen</button>
+  </div>
+
   <!-- 1. Objekt & Kopfdaten -->
   <section class="card">
     <h2 class="card-title">
@@ -904,9 +1356,12 @@
   <!-- 2. Bäume -->
   <div id="treesContainer"></div>
 
-  <div style="margin-bottom: 18px;">
+  <div class="trees-action-row">
     <button type="button" class="btn btn-outline btn-full" id="btnAddTree" style="padding: 15px; font-size: 1.04rem; background: #fff;">
       + Weiteren Baum hinzufügen
+    </button>
+    <button type="button" class="btn btn-overview-map btn-full" id="btnOverviewMap">
+      🗺️ Gesamtkarte (0/1)
     </button>
   </div>
 
@@ -992,10 +1447,63 @@
 <div class="modal-backdrop" id="resetModal">
   <div class="modal">
     <h3>Neue Besichtigung starten?</h3>
-    <p>Alle aktuellen Eingaben und Fotos werden gelöscht. Das heutige Datum wird automatisch neu eingetragen.</p>
+    <p>Die aktuelle Besichtigung wird automatisch unter „📁 Besichtigungen“ gesichert, bevor das Formular geleert wird. Das heutige Datum wird automatisch neu eingetragen.</p>
     <div class="modal-actions">
       <button type="button" class="btn btn-outline" id="btnCancelReset">Abbrechen</button>
       <button type="button" class="btn" style="background:var(--danger);color:#fff;" id="btnConfirmReset">Zurücksetzen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Besichtigungen Archiv Bottom-Sheet -->
+<div class="picker-backdrop" id="archiveModal" role="dialog" aria-modal="true" aria-labelledby="archiveModalTitle">
+  <div class="picker-sheet">
+    <div class="picker-header">
+      <h3 class="picker-title" id="archiveModalTitle">📁 Besichtigungen</h3>
+      <button type="button" class="picker-close" id="btnCloseArchiveModal" aria-label="Schließen">×</button>
+    </div>
+    <div class="picker-search-wrap">
+      <input type="search" id="archiveSearchInput" autocomplete="one-time-code" aria-autocomplete="none" data-form-type="other" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" data-lpignore="true" placeholder="Suchen (Kunde, Adresse, Datum...)" />
+      <button type="button" class="picker-search-clear" id="btnClearArchiveSearch" aria-label="Suche leeren">×</button>
+    </div>
+    <div class="picker-hint" id="archiveHint">Gespeicherte Besichtigungen</div>
+    <div class="picker-list" id="archiveList"></div>
+  </div>
+</div>
+
+<!-- Leaflet Karten-Modal (Einzelbaum & Gesamtkarte) -->
+<div class="map-modal" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+  <div class="map-modal-header">
+    <div class="map-modal-title-wrap">
+      <h3 class="map-modal-title" id="mapModalTitle">Standort auf Karte</h3>
+      <span class="map-modal-sub" id="mapModalSub"></span>
+    </div>
+    <div class="map-header-controls">
+      <div class="map-layer-toggle" role="group" aria-label="Kartenansicht">
+        <button type="button" class="map-layer-btn active" id="btnLayerSat" data-map-layer="sat">🛰️ Sat</button>
+        <button type="button" class="map-layer-btn" id="btnLayerOsm" data-map-layer="osm">🗺️ OSM</button>
+      </div>
+      <button type="button" class="map-close-btn" id="btnCloseMapModal" aria-label="Schließen">×</button>
+    </div>
+  </div>
+  <div class="map-missing-bar" id="mapMissingBar"></div>
+  <div class="map-hint-banner" id="mapHintBanner"></div>
+  <div class="map-canvas-wrap">
+    <div id="leafletMap"></div>
+    <div class="map-fallback-msg" id="mapFallbackMsg">Kartenmodul konnte nicht geladen werden. Bitte einmal kurz online öffnen, um die Karte offline zu cachen.</div>
+    <div class="map-offline-pill" id="mapOfflineNotice">Offline – gespeicherte Kacheln / Koordinaten</div>
+    <button type="button" class="map-locate-btn" id="btnMapLocate" aria-label="Mein Standort" title="Mein Standort">🎯</button>
+    <div class="map-toast" id="mapToast">Position aktualisiert ✓</div>
+  </div>
+  <div class="map-modal-footer">
+    <div class="map-coords-bar" id="mapCoordsDisplay" style="display:none;"></div>
+    <div class="map-footer-actions" id="mapSingleActions" style="display:none;">
+      <button type="button" class="btn btn-outline" id="btnMapCancel" style="flex:1;">Abbrechen</button>
+      <button type="button" class="btn btn-primary" id="btnMapApply" style="flex:1.4;">✓ Übernehmen</button>
+    </div>
+    <div class="map-footer-actions" id="mapOverviewActions" style="display:none;">
+      <button type="button" class="btn btn-drag-toggle" id="btnMapDragToggle">📌 Pins verschieben: Aus</button>
+      <button type="button" class="btn btn-primary" id="btnMapDone" style="flex:0.8;">Fertig</button>
     </div>
   </div>
 </div>
@@ -1101,6 +1609,7 @@
 
   function createDefaultState() {
     return {
+      archiveId: null,
       kunde: '',
       datum: todayISO(),
       adresse: '',
@@ -1119,50 +1628,178 @@
     };
   }
 
+  function normalizeState(parsed) {
+    if (!parsed || typeof parsed !== 'object') return createDefaultState();
+    const merged = Object.assign(createDefaultState(), parsed);
+    if (!merged.datum) merged.datum = todayISO();
+    if (!Array.isArray(merged.trees) || merged.trees.length === 0) merged.trees = [createEmptyTree()];
+    if (!Array.isArray(merged.objektFotos)) merged.objektFotos = [];
+    if (!Array.isArray(merged.entsorgung)) {
+      merged.entsorgung = merged.entsorgung ? [merged.entsorgung] : [];
+    }
+    if (!Array.isArray(merged.equipment)) merged.equipment = [];
+    if (merged.arbeitszeitTage === undefined || merged.arbeitszeitTage === '') {
+      merged.arbeitszeitTage = '1';
+    }
+    merged.trees = merged.trees.map(rawTree => {
+      const t = Object.assign(createEmptyTree(), rawTree || {});
+      if (!t.id) t.id = String(Date.now() + Math.random());
+      if (t.katasterNr === undefined) t.katasterNr = '';
+      if (t.gpsLat === undefined || t.gpsLat === '') t.gpsLat = null;
+      if (t.gpsLon === undefined || t.gpsLon === '') t.gpsLon = null;
+      if (t.gpsLat !== null) {
+        const latNum = Number(t.gpsLat);
+        t.gpsLat = Number.isFinite(latNum) ? latNum : null;
+      }
+      if (t.gpsLon !== null) {
+        const lonNum = Number(t.gpsLon);
+        t.gpsLon = Number.isFinite(lonNum) ? lonNum : null;
+      }
+      const cnt = parseInt(t.anzahl, 10);
+      t.anzahl = isNaN(cnt) || cnt < 1 ? 1 : cnt;
+      if (t.preisProBaum === undefined) t.preisProBaum = '';
+      if (t.durchmesserPreset === undefined) t.durchmesserPreset = t.durchmesser ? 'Manuell' : '';
+      if (t.fraesenDurchmesser === undefined) t.fraesenDurchmesser = '';
+      if (!Array.isArray(t.fraesenOptionen)) t.fraesenOptionen = [];
+      if (t.fraesenAnmerkungen === undefined) t.fraesenAnmerkungen = '';
+      if (!Array.isArray(t.optionen)) t.optionen = [];
+      if (!Array.isArray(t.massnahmen)) t.massnahmen = [];
+      if (!Array.isArray(t.fotos)) t.fotos = [];
+      return t;
+    });
+    return merged;
+  }
+
   let state = loadState();
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return createDefaultState();
-      const parsed = JSON.parse(raw);
-      if (!parsed.datum) parsed.datum = todayISO();
-      if (!Array.isArray(parsed.trees) || parsed.trees.length === 0) parsed.trees = [createEmptyTree()];
-      if (!Array.isArray(parsed.entsorgung)) {
-        parsed.entsorgung = parsed.entsorgung ? [parsed.entsorgung] : [];
-      }
-      if (parsed.arbeitszeitTage === undefined || parsed.arbeitszeitTage === '') {
-        parsed.arbeitszeitTage = '1';
-      }
-      parsed.trees.forEach(t => {
-        if (!t.id) t.id = String(Date.now() + Math.random());
-        if (t.katasterNr === undefined) t.katasterNr = '';
-        if (t.gpsLat === undefined) t.gpsLat = null;
-        if (t.gpsLon === undefined) t.gpsLon = null;
-        const cnt = parseInt(t.anzahl, 10);
-        t.anzahl = isNaN(cnt) || cnt < 1 ? 1 : cnt;
-        if (t.preisProBaum === undefined) t.preisProBaum = '';
-        if (t.durchmesserPreset === undefined) t.durchmesserPreset = t.durchmesser ? 'Manuell' : '';
-        if (t.fraesenDurchmesser === undefined) t.fraesenDurchmesser = '';
-        if (!Array.isArray(t.fraesenOptionen)) t.fraesenOptionen = [];
-        if (t.fraesenAnmerkungen === undefined) t.fraesenAnmerkungen = '';
-        if (!Array.isArray(t.optionen)) t.optionen = [];
-      });
-      return Object.assign(createDefaultState(), parsed);
+      return normalizeState(JSON.parse(raw));
     } catch (e) {
       return createDefaultState();
     }
   }
 
+  let _debouncedSaveTimer = null;
+
+  function showStatusBadge(text, durationMs = 1500) {
+    const badge = document.getElementById('saveStatus');
+    if (!badge) return;
+    badge.textContent = text;
+    clearTimeout(window._saveTimer);
+    if (durationMs > 0) {
+      window._saveTimer = setTimeout(() => { badge.textContent = 'Offline bereit'; }, durationMs);
+    }
+  }
+
   function saveState() {
+    clearTimeout(_debouncedSaveTimer);
+    _debouncedSaveTimer = null;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      const badge = document.getElementById('saveStatus');
-      badge.textContent = 'Gespeichert ✓';
-      clearTimeout(window._saveTimer);
-      window._saveTimer = setTimeout(() => { badge.textContent = 'Offline bereit'; }, 1500);
+      showStatusBadge('Gespeichert ✓', 1500);
     } catch (e) {
-      document.getElementById('saveStatus').textContent = 'Speicher voll!';
+      showStatusBadge('Speicher voll!', 0);
+    }
+  }
+
+  function saveStateDebounced(delayMs = 260) {
+    clearTimeout(_debouncedSaveTimer);
+    _debouncedSaveTimer = setTimeout(() => {
+      saveState();
+    }, delayMs);
+  }
+
+  function flushPendingSave() {
+    if (_debouncedSaveTimer) {
+      saveState();
+    }
+  }
+
+  window.addEventListener('pagehide', flushPendingSave);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushPendingSave();
+  });
+
+  function isValidTreeCoords(tree) {
+    if (!tree) return false;
+    return tree.gpsLat !== null && tree.gpsLon !== null &&
+      Number.isFinite(Number(tree.gpsLat)) && Number.isFinite(Number(tree.gpsLon));
+  }
+
+  function updateOverviewMapButton() {
+    const btn = document.getElementById('btnOverviewMap');
+    if (!btn) return;
+    const total = state.trees.length;
+    const placed = state.trees.filter(isValidTreeCoords).length;
+    btn.textContent = `🗺️ Gesamtkarte (${placed}/${total})`;
+  }
+
+  function updateTreeGpsUI(tIdx) {
+    const tree = state.trees[tIdx];
+    const row = document.getElementById(`treeGpsRow_${tIdx}`);
+    const coordsEl = document.getElementById(`treeGpsCoords_${tIdx}`);
+    if (!tree || !row) return;
+    const hasTreeGps = isValidTreeCoords(tree);
+    row.innerHTML = `
+      <button type="button" class="btn-tree-gps ${hasTreeGps ? 'saved' : ''}" data-tree-gps="${tIdx}" style="height:46px;">
+        ${hasTreeGps ? '📍 Gespeichert ✓' : '📍 Standort (Karte)'}
+      </button>
+      <button type="button" class="btn-tree-map" data-tree-map="${tIdx}" aria-label="Baum #${tIdx + 1} auf Karte setzen">🗺️ Auf Karte</button>
+      ${hasTreeGps ? `<button type="button" class="btn-tree-gps-clear" data-clear-tree-gps="${tIdx}" aria-label="Standort entfernen">×</button>` : ''}
+    `;
+    if (coordsEl) {
+      if (hasTreeGps) {
+        coordsEl.textContent = `${Number(tree.gpsLat).toFixed(6)}, ${Number(tree.gpsLon).toFixed(6)}`;
+        coordsEl.style.display = '';
+      } else {
+        coordsEl.textContent = '';
+        coordsEl.style.display = 'none';
+      }
+    }
+    bindTreeGpsRowHandlers(row, tIdx);
+    updateOverviewMapButton();
+  }
+
+  function bindTreeGpsRowHandlers(rowEl, idx) {
+    if (!rowEl) return;
+    const gpsBtn = rowEl.querySelector('[data-tree-gps]');
+    if (gpsBtn) {
+      gpsBtn.addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        if (!navigator.geolocation) {
+          alert('GPS wird von diesem Gerät nicht unterstützt.');
+          return;
+        }
+        const origText = btn.textContent;
+        btn.textContent = '⏳ GPS...';
+        navigator.geolocation.getCurrentPosition((pos) => {
+          state.trees[idx].gpsLat = Number(pos.coords.latitude.toFixed(6));
+          state.trees[idx].gpsLon = Number(pos.coords.longitude.toFixed(6));
+          saveState();
+          updateTreeGpsUI(idx);
+        }, () => {
+          btn.textContent = origText;
+          alert('Standort konnte nicht ermittelt werden. Bitte GPS-Berechtigung erlauben.');
+        }, { enableHighAccuracy: true, timeout: 12000 });
+      });
+    }
+    const mapBtn = rowEl.querySelector('[data-tree-map]');
+    if (mapBtn) {
+      mapBtn.addEventListener('click', () => {
+        openSingleTreeMap(idx);
+      });
+    }
+    const clearBtn = rowEl.querySelector('[data-clear-tree-gps]');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        state.trees[idx].gpsLat = null;
+        state.trees[idx].gpsLon = null;
+        saveState();
+        updateTreeGpsUI(idx);
+      });
     }
   }
 
@@ -1401,7 +2038,7 @@
           : `Zwischensumme: ${formatEuro(unitPrice)}`)
         : '';
 
-      const hasTreeGps = tree.gpsLat !== null && tree.gpsLon !== null;
+      const hasTreeGps = isValidTreeCoords(tree);
       const hasKataster = String(tree.katasterNr || '').trim().length > 0;
       const katasterBadgeHtml = hasKataster
         ? `<span class="cat-badge">${escapeHtml('Nr. ' + String(tree.katasterNr).trim())}</span>`
@@ -1444,13 +2081,14 @@
             </div>
             <div class="gps-col">
               <label class="field-label">Standort (Karte)</label>
-              <div class="tree-gps-row">
+              <div class="tree-gps-row" id="treeGpsRow_${tIdx}">
                 <button type="button" class="btn-tree-gps ${hasTreeGps ? 'saved' : ''}" data-tree-gps="${tIdx}" style="height:46px;">
                   ${hasTreeGps ? '📍 Gespeichert ✓' : '📍 Standort (Karte)'}
                 </button>
+                <button type="button" class="btn-tree-map" data-tree-map="${tIdx}" aria-label="Baum #${tIdx + 1} auf Karte setzen">🗺️ Auf Karte</button>
                 ${hasTreeGps ? `<button type="button" class="btn-tree-gps-clear" data-clear-tree-gps="${tIdx}" aria-label="Standort entfernen">×</button>` : ''}
               </div>
-              ${hasTreeGps ? `<div class="tree-gps-coords">${Number(tree.gpsLat).toFixed(5)}, ${Number(tree.gpsLon).toFixed(5)}</div>` : ''}
+              <div class="tree-gps-coords" id="treeGpsCoords_${tIdx}" style="${hasTreeGps ? '' : 'display:none;'}">${hasTreeGps ? `${Number(tree.gpsLat).toFixed(6)}, ${Number(tree.gpsLon).toFixed(6)}` : ''}</div>
             </div>
           </div>
         </div>
@@ -1529,19 +2167,31 @@
 
       container.appendChild(card);
 
-      renderChips(`durchmesser_${tIdx}`, DURCHMESSER_OPTIONS, tree.durchmesserPreset, false, (opt) => {
-        tree.durchmesserPreset = tree.durchmesserPreset === opt ? '' : opt;
-        if (tree.durchmesserPreset !== 'Manuell') {
-          tree.durchmesser = '';
-        }
-        saveState(); renderTrees();
-      });
+      const renderDurchmesserChips = () => {
+        renderChips(`durchmesser_${tIdx}`, DURCHMESSER_OPTIONS, tree.durchmesserPreset, false, (opt) => {
+          const prevWasManual = tree.durchmesserPreset === 'Manuell';
+          tree.durchmesserPreset = tree.durchmesserPreset === opt ? '' : opt;
+          const nextIsManual = tree.durchmesserPreset === 'Manuell';
+          if (!nextIsManual) tree.durchmesser = '';
+          saveState();
+          if (prevWasManual !== nextIsManual) {
+            renderTrees();
+          } else {
+            renderDurchmesserChips();
+          }
+        });
+      };
+      renderDurchmesserChips();
 
-      renderChips(`treeOpt_${tIdx}`, TREE_OPTIONEN, tree.optionen, true, (opt) => {
-        const iOpt = tree.optionen.indexOf(opt);
-        if (iOpt > -1) tree.optionen.splice(iOpt, 1); else tree.optionen.push(opt);
-        saveState(); renderTrees();
-      });
+      const renderTreeOptChips = () => {
+        renderChips(`treeOpt_${tIdx}`, TREE_OPTIONEN, tree.optionen, true, (opt) => {
+          const iOpt = tree.optionen.indexOf(opt);
+          if (iOpt > -1) tree.optionen.splice(iOpt, 1); else tree.optionen.push(opt);
+          saveState();
+          renderTreeOptChips();
+        });
+      };
+      renderTreeOptChips();
 
       const catContainer = document.getElementById(`measures_${tIdx}`);
       MASSNAHMEN_KATEGORIEN.forEach(cat => {
@@ -1632,37 +2282,54 @@
           mList.appendChild(item);
 
           if (checked && m === 'Kroneneinkürzung') {
-            renderChips(`ke_m_${tIdx}`, METER_OPTIONS, tree.kroneneinkuerzungMeter, false, (opt) => {
-              tree.kroneneinkuerzungMeter = tree.kroneneinkuerzungMeter === opt ? '' : opt;
-              saveState(); renderTrees();
-            });
+            const renderKeChips = () => {
+              renderChips(`ke_m_${tIdx}`, METER_OPTIONS, tree.kroneneinkuerzungMeter, false, (opt) => {
+                tree.kroneneinkuerzungMeter = tree.kroneneinkuerzungMeter === opt ? '' : opt;
+                saveState(); renderKeChips();
+              });
+            };
+            renderKeChips();
           }
           if (checked && m === 'Totholz') {
-            renderChips(`th_a_${tIdx}`, ['Wenig', 'Viel'], tree.totholzAnteil, false, (opt) => {
-              tree.totholzAnteil = tree.totholzAnteil === opt ? '' : opt;
-              saveState(); renderTrees();
-            });
+            const renderThChips = () => {
+              renderChips(`th_a_${tIdx}`, ['Wenig', 'Viel'], tree.totholzAnteil, false, (opt) => {
+                tree.totholzAnteil = tree.totholzAnteil === opt ? '' : opt;
+                saveState(); renderThChips();
+              });
+            };
+            renderThChips();
           }
           if (checked && m === 'Teilkürzung spezieller Ast...') {
-            renderChips(`ast_m_${tIdx}`, METER_OPTIONS, tree.speziellerAstMeter, false, (opt) => {
-              tree.speziellerAstMeter = tree.speziellerAstMeter === opt ? '' : opt;
-              saveState(); renderTrees();
-            });
+            const renderAstChips = () => {
+              renderChips(`ast_m_${tIdx}`, METER_OPTIONS, tree.speziellerAstMeter, false, (opt) => {
+                tree.speziellerAstMeter = tree.speziellerAstMeter === opt ? '' : opt;
+                saveState(); renderAstChips();
+              });
+            };
+            renderAstChips();
           }
           if (checked && m === 'Fräsen') {
-            renderChips(`fraesen_opt_${tIdx}`, FRAESEN_OPTIONS, tree.fraesenOptionen, true, (opt) => {
-              const iOpt = tree.fraesenOptionen.indexOf(opt);
-              if (iOpt > -1) tree.fraesenOptionen.splice(iOpt, 1); else tree.fraesenOptionen.push(opt);
-              saveState(); renderTrees();
-            });
+            const renderFraesenChips = () => {
+              renderChips(`fraesen_opt_${tIdx}`, FRAESEN_OPTIONS, tree.fraesenOptionen, true, (opt) => {
+                const iOpt = tree.fraesenOptionen.indexOf(opt);
+                if (iOpt > -1) tree.fraesenOptionen.splice(iOpt, 1); else tree.fraesenOptionen.push(opt);
+                saveState(); renderFraesenChips();
+              });
+            };
+            renderFraesenChips();
           }
         });
       });
 
-      renderPhotoGrid(`treePhotos_${tIdx}`, tree.fotos, (pIdx) => {
-        tree.fotos.splice(pIdx, 1);
-        saveState(); renderTrees();
-      });
+      const renderThisTreePhotos = () => {
+        renderPhotoGrid(`treePhotos_${tIdx}`, tree.fotos, (pIdx) => {
+          tree.fotos.splice(pIdx, 1);
+          saveState();
+          renderThisTreePhotos();
+        });
+      };
+      renderThisTreePhotos();
+      bindTreeGpsRowHandlers(document.getElementById(`treeGpsRow_${tIdx}`), tIdx);
     });
 
     // Collapsible toggle handlers for Kataster/Map & Anmerkungen
@@ -1678,15 +2345,24 @@
       });
     });
 
-    // Tree count +/- buttons (min 1)
+    // Tree count +/- buttons (min 1) - targeted update without full re-render
     container.querySelectorAll('[data-tree-count-delta]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const idx = Number(e.currentTarget.dataset.tidx);
         const delta = Number(e.currentTarget.dataset.treeCountDelta);
         const current = getTreeCountNumeric(state.trees[idx]);
-        state.trees[idx].anzahl = Math.max(1, current + delta);
+        const next = Math.max(1, current + delta);
+        state.trees[idx].anzahl = next;
+        const counterSpan = e.currentTarget.parentElement && e.currentTarget.parentElement.querySelector('span');
+        if (counterSpan) counterSpan.textContent = next;
+        const u = parseEuro(state.trees[idx].preisProBaum);
+        const hint = document.getElementById(`priceHint_${idx}`);
+        if (hint) {
+          hint.textContent = u !== null
+            ? (next > 1 ? `Zwischensumme: ${next} × ${formatEuro(u)} = ${formatEuro(u * next)}` : `Zwischensumme: ${formatEuro(u)}`)
+            : '';
+        }
         saveState();
-        renderTrees();
         renderPriceSummary();
       });
     });
@@ -1713,7 +2389,7 @@
         const idx = Number(e.target.dataset.tree);
         const field = e.target.dataset.field;
         state.trees[idx][field] = e.target.value;
-        saveState();
+        saveStateDebounced();
         if (field === 'baumart') {
           renderTrees();
         } else if (field === 'preisProBaum') {
@@ -1730,42 +2406,44 @@
         } else if (field === 'katasterNr') {
           const box = document.getElementById(`katBox_${idx}`);
           const t = state.trees[idx];
-          if (box) box.classList.toggle('has-selection', Boolean(String(t.katasterNr || '').trim()));
+          const val = String(t.katasterNr || '').trim();
+          if (box) {
+            box.classList.toggle('has-selection', Boolean(val));
+            const rightEl = box.querySelector('.cat-header-right');
+            if (rightEl) {
+              const oldBadge = rightEl.querySelector('.cat-badge');
+              if (val) {
+                if (oldBadge) oldBadge.textContent = 'Nr. ' + val;
+                else {
+                  const b = document.createElement('span');
+                  b.className = 'cat-badge';
+                  b.textContent = 'Nr. ' + val;
+                  rightEl.insertBefore(b, rightEl.firstChild);
+                }
+              } else if (oldBadge) {
+                oldBadge.remove();
+              }
+            }
+          }
         } else if (field === 'zustand') {
           const box = document.getElementById(`anmBox_${idx}`);
-          if (box) box.classList.toggle('has-selection', Boolean(String(e.target.value || '').trim()));
+          const hasText = Boolean(String(e.target.value || '').trim());
+          if (box) {
+            box.classList.toggle('has-selection', hasText);
+            const rightEl = box.querySelector('.cat-header-right');
+            if (rightEl) {
+              const oldBadge = rightEl.querySelector('.cat-badge');
+              if (hasText && !oldBadge) {
+                const b = document.createElement('span');
+                b.className = 'cat-badge';
+                b.textContent = 'Notiz';
+                rightEl.insertBefore(b, rightEl.firstChild);
+              } else if (!hasText && oldBadge) {
+                oldBadge.remove();
+              }
+            }
+          }
         }
-      });
-    });
-
-    container.querySelectorAll('[data-tree-gps]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const idx = Number(e.currentTarget.dataset.treeGps);
-        if (!navigator.geolocation) {
-          alert('GPS wird von diesem Gerät nicht unterstützt.');
-          return;
-        }
-        const origText = e.currentTarget.textContent;
-        e.currentTarget.textContent = '⏳ GPS...';
-        navigator.geolocation.getCurrentPosition((pos) => {
-          state.trees[idx].gpsLat = Number(pos.coords.latitude.toFixed(6));
-          state.trees[idx].gpsLon = Number(pos.coords.longitude.toFixed(6));
-          saveState();
-          renderTrees();
-        }, () => {
-          e.currentTarget.textContent = origText;
-          alert('Standort konnte nicht ermittelt werden. Bitte GPS-Berechtigung erlauben.');
-        }, { enableHighAccuracy: true, timeout: 12000 });
-      });
-    });
-
-    container.querySelectorAll('[data-clear-tree-gps]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const idx = Number(e.currentTarget.dataset.clearTreeGps);
-        state.trees[idx].gpsLat = null;
-        state.trees[idx].gpsLon = null;
-        saveState();
-        renderTrees();
       });
     });
 
@@ -1813,11 +2491,14 @@
 
     container.querySelectorAll('[data-tree-counter]').forEach(btn => {
       btn.addEventListener('click', (e) => {
-        const field = e.target.dataset.treeCounter;
-        const idx = Number(e.target.dataset.tidx);
-        const delta = Number(e.target.dataset.delta);
-        state.trees[idx][field] = Math.max(0, (state.trees[idx][field] || 0) + delta);
-        saveState(); renderTrees();
+        const field = e.currentTarget.dataset.treeCounter;
+        const idx = Number(e.currentTarget.dataset.tidx);
+        const delta = Number(e.currentTarget.dataset.delta);
+        const next = Math.max(0, (state.trees[idx][field] || 0) + delta);
+        state.trees[idx][field] = next;
+        const span = e.currentTarget.parentElement && e.currentTarget.parentElement.querySelector('span');
+        if (span) span.textContent = next;
+        saveState();
       });
     });
 
@@ -1845,21 +2526,31 @@
           state.trees[idx].fotos.push(dataUrl);
         }
         e.target.value = '';
-        saveState(); renderTrees();
+        saveState();
+        const renderTreePhotosOnly = () => {
+          renderPhotoGrid(`treePhotos_${idx}`, state.trees[idx].fotos, (pIdx) => {
+            state.trees[idx].fotos.splice(pIdx, 1);
+            saveState();
+            renderTreePhotosOnly();
+          });
+        };
+        renderTreePhotosOnly();
       });
     });
+
+    updateOverviewMapButton();
   }
 
   ['kunde', 'datum', 'adresse', 'notizen'].forEach(id => {
     document.getElementById(id).addEventListener('input', (e) => {
       state[id] = e.target.value;
-      saveState();
+      saveStateDebounced();
     });
   });
 
   document.getElementById('gesamtpreis').addEventListener('input', (e) => {
     state.gesamtpreis = e.target.value;
-    saveState();
+    saveStateDebounced();
     renderPriceSummary();
   });
 
@@ -1946,26 +2637,856 @@
     saveState(); renderTrees(); renderPriceSummary();
   });
 
+  document.getElementById('btnOverviewMap').addEventListener('click', () => {
+    openOverviewMap();
+  });
+
   document.querySelectorAll('[data-counter]').forEach(btn => {
     btn.addEventListener('click', (e) => {
-      const field = e.target.dataset.counter;
-      const delta = Number(e.target.dataset.delta);
+      const field = e.currentTarget.dataset.counter;
+      const delta = Number(e.currentTarget.dataset.delta);
       state[field] = Math.max(0, (state[field] || 0) + delta);
-      saveState(); renderBottomSections();
+      const valEl = document.getElementById(field === 'kletterer' ? 'valKletterer' : 'valBodenmaenner');
+      if (valEl) valEl.textContent = state[field];
+      saveState();
     });
+  });
+
+  // --- Besichtigungs-Archiv (IndexedDB mit Fallback auf localStorage) ---
+  const ARCHIVE_DB_NAME = 'baumpflege_archiv_db';
+  const ARCHIVE_STORE_NAME = 'besichtigungen';
+  const ARCHIVE_FALLBACK_KEY = 'baumpflege_archiv_fallback_v1';
+
+  const ArchiveStore = {
+    _dbPromise: null,
+    _openDb() {
+      if (this._dbPromise) return this._dbPromise;
+      if (typeof indexedDB === 'undefined') {
+        return Promise.reject(new Error('IndexedDB nicht verfügbar'));
+      }
+      this._dbPromise = new Promise((resolve, reject) => {
+        try {
+          const req = indexedDB.open(ARCHIVE_DB_NAME, 1);
+          req.onupgradeneeded = (ev) => {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains(ARCHIVE_STORE_NAME)) {
+              db.createObjectStore(ARCHIVE_STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => { this._dbPromise = null; reject(req.error || new Error('IndexedDB Fehler')); };
+        } catch (err) {
+          this._dbPromise = null;
+          reject(err);
+        }
+      });
+      return this._dbPromise;
+    },
+    _readFallback() {
+      try {
+        const raw = localStorage.getItem(ARCHIVE_FALLBACK_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    },
+    _writeFallback(list) {
+      localStorage.setItem(ARCHIVE_FALLBACK_KEY, JSON.stringify(list));
+    },
+    async getAll() {
+      try {
+        const db = await this._openDb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(ARCHIVE_STORE_NAME, 'readonly');
+          const req = tx.objectStore(ARCHIVE_STORE_NAME).getAll();
+          req.onsuccess = () => {
+            const rows = Array.isArray(req.result) ? req.result : [];
+            rows.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            resolve(rows);
+          };
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        const rows = this._readFallback();
+        rows.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        return rows;
+      }
+    },
+    async put(entry) {
+      try {
+        const db = await this._openDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(ARCHIVE_STORE_NAME, 'readwrite');
+          tx.objectStore(ARCHIVE_STORE_NAME).put(entry);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        return true;
+      } catch (e) {
+        const list = this._readFallback();
+        const idx = list.findIndex(item => item.id === entry.id);
+        if (idx > -1) list[idx] = entry; else list.unshift(entry);
+        this._writeFallback(list);
+        return true;
+      }
+    },
+    async get(id) {
+      try {
+        const db = await this._openDb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(ARCHIVE_STORE_NAME, 'readonly');
+          const req = tx.objectStore(ARCHIVE_STORE_NAME).get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return this._readFallback().find(item => item.id === id) || null;
+      }
+    },
+    async remove(id) {
+      try {
+        const db = await this._openDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(ARCHIVE_STORE_NAME, 'readwrite');
+          tx.objectStore(ARCHIVE_STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        const list = this._readFallback().filter(item => item.id !== id);
+        this._writeFallback(list);
+      }
+    }
+  };
+
+  function hasInspectionContent(s) {
+    if (!s) return false;
+    if (String(s.kunde || '').trim() || String(s.adresse || '').trim() || String(s.notizen || '').trim() ||
+        String(s.gpsCoords || '').trim() || String(s.gesamtpreis || '').trim()) return true;
+    if (Array.isArray(s.objektFotos) && s.objektFotos.length > 0) return true;
+    if (Array.isArray(s.entsorgung) && s.entsorgung.length > 0) return true;
+    if (Array.isArray(s.equipment) && s.equipment.length > 0) return true;
+    if ((s.kletterer || 0) > 0 || (s.bodenmaenner || 0) > 0) return true;
+    if (!Array.isArray(s.trees)) return false;
+    if (s.trees.length > 1) return true;
+    return s.trees.some(t =>
+      String(t.baumart || '').trim() ||
+      String(t.katasterNr || '').trim() ||
+      isValidTreeCoords(t) ||
+      String(t.durchmesserPreset || '').trim() ||
+      String(t.durchmesser || '').trim() ||
+      String(t.zustand || '').trim() ||
+      String(t.preisProBaum || '').trim() ||
+      (Array.isArray(t.massnahmen) && t.massnahmen.length > 0) ||
+      (Array.isArray(t.optionen) && t.optionen.length > 0) ||
+      (Array.isArray(t.fotos) && t.fotos.length > 0)
+    );
+  }
+
+  function formatArchiveTime(ts) {
+    if (!ts) return '';
+    try {
+      return new Date(ts).toLocaleString('de-DE', {
+        day: '2-digit', month: '2-digit', year: '2-digit',
+        hour: '2-digit', minute: '2-digit'
+      });
+    } catch (e) {
+      return '';
+    }
+  }
+
+  async function updateArchiveCountBadge() {
+    const btn = document.getElementById('btnArchiveOpen');
+    if (!btn) return;
+    try {
+      const list = await ArchiveStore.getAll();
+      btn.textContent = list.length > 0 ? `📁 Besichtigungen (${list.length})` : '📁 Besichtigungen';
+    } catch (e) {
+      btn.textContent = '📁 Besichtigungen';
+    }
+  }
+
+  async function archiveCurrentInspection(options = {}) {
+    flushPendingSave();
+    syncHeaderInputsToState();
+    if (options.onlyIfNotEmpty && !hasInspectionContent(state)) return false;
+
+    if (!state.archiveId) {
+      state.archiveId = 'insp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    }
+    const snapshot = JSON.parse(JSON.stringify(state));
+    const treeCount = snapshot.trees.length;
+    const placedCount = snapshot.trees.filter(isValidTreeCoords).length;
+    const photoCount = (snapshot.objektFotos ? snapshot.objektFotos.length : 0) +
+      snapshot.trees.reduce((sum, t) => sum + (Array.isArray(t.fotos) ? t.fotos.length : 0), 0);
+
+    const entry = {
+      id: state.archiveId,
+      updatedAt: Date.now(),
+      kunde: String(snapshot.kunde || '').trim(),
+      adresse: String(snapshot.adresse || '').trim(),
+      datum: snapshot.datum || todayISO(),
+      treeCount,
+      placedCount,
+      photoCount,
+      state: snapshot
+    };
+
+    try {
+      await ArchiveStore.put(entry);
+      saveState();
+      await updateArchiveCountBadge();
+      if (!options.silent) {
+        showStatusBadge('Zwischengespeichert ✓', 2000);
+      }
+      return true;
+    } catch (err) {
+      if (!options.silent) {
+        alert('Zwischenspeichern fehlgeschlagen (Speicherplatz voll?).');
+      }
+      return false;
+    }
+  }
+
+  const archiveModal = document.getElementById('archiveModal');
+  const archiveSearchInput = document.getElementById('archiveSearchInput');
+  const archiveClearBtn = document.getElementById('btnClearArchiveSearch');
+  const archiveHintEl = document.getElementById('archiveHint');
+  const archiveListEl = document.getElementById('archiveList');
+  let cachedArchiveEntries = [];
+
+  function renderArchiveList(query) {
+    const q = String(query || '').trim().toLowerCase();
+    archiveClearBtn.classList.toggle('visible', q.length > 0);
+
+    const filtered = !q
+      ? cachedArchiveEntries
+      : cachedArchiveEntries.filter(item =>
+          (item.kunde || '').toLowerCase().includes(q) ||
+          (item.adresse || '').toLowerCase().includes(q) ||
+          (item.datum || '').toLowerCase().includes(q)
+        );
+
+    archiveHintEl.textContent = filtered.length === 1
+      ? '1 gespeicherte Besichtigung'
+      : `${filtered.length} gespeicherte Besichtigungen`;
+
+    archiveListEl.innerHTML = '';
+    if (!filtered.length) {
+      archiveListEl.innerHTML = `<div class="picker-empty">${
+        cachedArchiveEntries.length
+          ? 'Keine passende Besichtigung gefunden.'
+          : 'Noch keine Besichtigungen zwischengespeichert. Tippe oben auf „💾 Zwischenspeichern“.'
+      }</div>`;
+      return;
+    }
+
+    filtered.forEach(item => {
+      const isActive = state.archiveId && state.archiveId === item.id;
+      const card = document.createElement('div');
+      card.className = 'archive-card' + (isActive ? ' is-active' : '');
+      const titleText = item.kunde || 'Ohne Kundennamen';
+      const addrHtml = item.adresse ? `<div class="archive-card-addr">📍 ${escapeHtml(item.adresse)}</div>` : '';
+      const timeLabel = formatArchiveTime(item.updatedAt);
+
+      card.innerHTML = `
+        <div class="archive-card-head">
+          <div class="archive-card-title">${escapeHtml(titleText)}</div>
+          ${isActive ? '<span class="archive-active-tag">Aktiv</span>' : ''}
+        </div>
+        ${addrHtml}
+        <div class="archive-meta">
+          <span class="archive-meta-pill">📅 ${escapeHtml(item.datum || '-')}</span>
+          <span class="archive-meta-pill">🌳 ${item.treeCount || 1} ${(item.treeCount || 1) === 1 ? 'Baum' : 'Bäume'}</span>
+          <span class="archive-meta-pill">🗺️ ${item.placedCount || 0}/${item.treeCount || 1}</span>
+          ${item.photoCount ? `<span class="archive-meta-pill">📸 ${item.photoCount}</span>` : ''}
+          ${timeLabel ? `<span>Gespeichert: ${escapeHtml(timeLabel)}</span>` : ''}
+        </div>
+        <div class="archive-actions">
+          <button type="button" class="btn btn-primary" data-archive-load="${escapeHtml(item.id)}">Öffnen</button>
+          <button type="button" class="btn btn-danger-sm" style="padding:10px 13px;border-radius:10px;" data-archive-del="${escapeHtml(item.id)}">Löschen</button>
+        </div>
+      `;
+      archiveListEl.appendChild(card);
+    });
+
+    archiveListEl.querySelectorAll('[data-archive-load]').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        const id = e.currentTarget.dataset.archiveLoad;
+        if (state.archiveId !== id && hasInspectionContent(state)) {
+          await archiveCurrentInspection({ silent: true, onlyIfNotEmpty: true });
+        }
+        const entry = await ArchiveStore.get(id);
+        if (!entry || !entry.state) {
+          alert('Besichtigung konnte nicht geladen werden.');
+          return;
+        }
+        state = normalizeState(entry.state);
+        state.archiveId = entry.id;
+        saveState();
+        renderHeaderFields();
+        renderTrees();
+        renderBottomSections();
+        closeArchiveModal();
+        showStatusBadge('Besichtigung geladen ✓', 2000);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    archiveListEl.querySelectorAll('[data-archive-del]').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        const id = e.currentTarget.dataset.archiveDel;
+        if (!confirm('Diese gespeicherte Besichtigung wirklich aus dem Archiv löschen?')) return;
+        await ArchiveStore.remove(id);
+        if (state.archiveId === id) {
+          state.archiveId = null;
+          saveState();
+        }
+        cachedArchiveEntries = await ArchiveStore.getAll();
+        renderArchiveList(archiveSearchInput.value);
+        updateArchiveCountBadge();
+      });
+    });
+  }
+
+  async function openArchiveModal() {
+    flushPendingSave();
+    archiveSearchInput.value = '';
+    cachedArchiveEntries = await ArchiveStore.getAll();
+    renderArchiveList('');
+    archiveModal.classList.add('open');
+    archiveListEl.scrollTop = 0;
+  }
+
+  function closeArchiveModal() {
+    archiveModal.classList.remove('open');
+    archiveSearchInput.blur();
+  }
+
+  document.getElementById('btnArchiveSave').addEventListener('click', async () => {
+    const btn = document.getElementById('btnArchiveSave');
+    btn.disabled = true;
+    const ok = await archiveCurrentInspection({ silent: false });
+    btn.disabled = false;
+    if (ok) {
+      const prev = btn.textContent;
+      btn.textContent = '💾 Gespeichert ✓';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    }
+  });
+  document.getElementById('btnArchiveOpen').addEventListener('click', openArchiveModal);
+  document.getElementById('btnCloseArchiveModal').addEventListener('click', closeArchiveModal);
+  archiveModal.addEventListener('click', (e) => {
+    if (e.target === archiveModal) closeArchiveModal();
+  });
+  archiveSearchInput.addEventListener('input', (e) => {
+    renderArchiveList(e.target.value);
+    archiveListEl.scrollTop = 0;
+  });
+  archiveClearBtn.addEventListener('click', () => {
+    archiveSearchInput.value = '';
+    renderArchiveList('');
+    archiveSearchInput.focus();
   });
 
   const modal = document.getElementById('resetModal');
   document.getElementById('btnReset').addEventListener('click', () => modal.classList.add('open'));
   document.getElementById('btnCancelReset').addEventListener('click', () => modal.classList.remove('open'));
-  document.getElementById('btnConfirmReset').addEventListener('click', () => {
+  document.getElementById('btnConfirmReset').addEventListener('click', async () => {
+    const confirmBtn = document.getElementById('btnConfirmReset');
+    confirmBtn.disabled = true;
+    let wasArchived = false;
+    try {
+      wasArchived = await archiveCurrentInspection({ silent: true, onlyIfNotEmpty: true });
+    } catch (e) {}
     state = createDefaultState();
     saveState();
     renderHeaderFields();
     renderTrees();
     renderBottomSections();
     modal.classList.remove('open');
+    confirmBtn.disabled = false;
+    if (wasArchived) showStatusBadge('Archiviert & Neu ✓', 2200);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // --- Interaktive Smartphone-Karte (Leaflet: Einzelbaum & Gesamtkarte) ---
+  const mapModalEl = document.getElementById('mapModal');
+  const mapTitleEl = document.getElementById('mapModalTitle');
+  const mapSubEl = document.getElementById('mapModalSub');
+  const mapMissingBarEl = document.getElementById('mapMissingBar');
+  const mapHintBannerEl = document.getElementById('mapHintBanner');
+  const mapCoordsDisplayEl = document.getElementById('mapCoordsDisplay');
+  const mapSingleActionsEl = document.getElementById('mapSingleActions');
+  const mapOverviewActionsEl = document.getElementById('mapOverviewActions');
+  const btnMapApplyEl = document.getElementById('btnMapApply');
+  const btnMapDragToggleEl = document.getElementById('btnMapDragToggle');
+  const mapToastEl = document.getElementById('mapToast');
+  const mapOfflineNoticeEl = document.getElementById('mapOfflineNotice');
+  const mapFallbackMsgEl = document.getElementById('mapFallbackMsg');
+
+  let leafletMap = null;
+  let satLayerGroup = null;
+  let osmLayer = null;
+  let activeBaseLayer = 'sat';
+  let mapMarkersLayer = null;
+  let mapMode = 'single'; // 'single' | 'overview'
+  let mapSingleTreeIdx = 0;
+  let mapSinglePendingLat = null;
+  let mapSinglePendingLon = null;
+  let mapSingleMarker = null;
+  let mapDragEnabled = false;
+  let mapOverviewMarkers = [];
+  let mapPlacingTreeIdx = null;
+  let mapToastTimer = null;
+
+  function showMapToast(msg) {
+    if (!mapToastEl) return;
+    mapToastEl.textContent = msg;
+    mapToastEl.classList.add('visible');
+    clearTimeout(mapToastTimer);
+    mapToastTimer = setTimeout(() => {
+      mapToastEl.classList.remove('visible');
+    }, 1800);
+  }
+
+  function parseObjectGpsCoords() {
+    const raw = String(state.gpsCoords || '').trim();
+    if (!raw) return null;
+    const parts = raw.split(',').map(p => parseFloat(p.trim()));
+    if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
+      return { lat: parts[0], lon: parts[1] };
+    }
+    return null;
+  }
+
+  function getTreeMapShortLabel(tree) {
+    if (!tree) return '';
+    const kat = String(tree.katasterNr || '').trim();
+    const art = tree.baumart === 'Sonstige' ? String(tree.baumartSonstige || 'Sonstige').trim() : String(tree.baumart || '').trim();
+    if (art && kat) return `${art.slice(0, 12)} · ${kat}`;
+    if (kat) return `Kat. ${kat}`;
+    if (art) return art.slice(0, 16);
+    return '';
+  }
+
+  function getTreeMapFullLabel(tree, idx) {
+    const art = tree.baumart === 'Sonstige' ? (tree.baumartSonstige || 'Sonstige') : (tree.baumart || 'Baumart offen');
+    const kat = String(tree.katasterNr || '').trim();
+    return kat ? `Baum #${idx + 1} · ${art} (Kat. ${kat})` : `Baum #${idx + 1} · ${art}`;
+  }
+
+  function createTreePinIcon(treeNumber, subLabel, opts = {}) {
+    const classes = ['tree-pin-wrap'];
+    if (opts.draggable) classes.push('is-draggable');
+    if (opts.ref) classes.push('is-ref');
+    const labelHtml = subLabel ? `<div class="tree-pin-label">${escapeHtml(subLabel)}</div>` : '';
+    return L.divIcon({
+      className: 'tree-pin-icon',
+      html: `<div class="${classes.join(' ')}"><div class="tree-pin-dot">#${treeNumber}</div>${labelHtml}</div>`,
+      iconSize: [0, 0],
+      iconAnchor: [0, 0]
+    });
+  }
+
+  function setMapBaseLayer(layerKey) {
+    activeBaseLayer = layerKey === 'osm' ? 'osm' : 'sat';
+    document.getElementById('btnLayerSat').classList.toggle('active', activeBaseLayer === 'sat');
+    document.getElementById('btnLayerOsm').classList.toggle('active', activeBaseLayer === 'osm');
+    if (!leafletMap || !satLayerGroup || !osmLayer) return;
+    if (activeBaseLayer === 'sat') {
+      if (leafletMap.hasLayer(osmLayer)) leafletMap.removeLayer(osmLayer);
+      if (!leafletMap.hasLayer(satLayerGroup)) satLayerGroup.addTo(leafletMap);
+    } else {
+      if (leafletMap.hasLayer(satLayerGroup)) leafletMap.removeLayer(satLayerGroup);
+      if (!leafletMap.hasLayer(osmLayer)) osmLayer.addTo(leafletMap);
+    }
+  }
+
+  function ensureLeafletMap() {
+    if (typeof window.L === 'undefined') {
+      mapFallbackMsgEl.classList.add('visible');
+      return false;
+    }
+    mapFallbackMsgEl.classList.remove('visible');
+    if (leafletMap) return true;
+
+    leafletMap = L.map('leafletMap', {
+      zoomControl: true,
+      attributionControl: true,
+      maxZoom: 21,
+      tapTolerance: 22
+    }).setView([51.1657, 10.4515], 6);
+
+    const satImagery = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 21, maxNativeZoom: 19, attribution: '© Esri, Maxar' }
+    );
+    const satRoads = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 21, maxNativeZoom: 19, opacity: 0.72 }
+    );
+    satLayerGroup = L.layerGroup([satImagery, satRoads]);
+
+    osmLayer = L.tileLayer(
+      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      { maxZoom: 21, maxNativeZoom: 19, attribution: '© OpenStreetMap' }
+    );
+
+    mapMarkersLayer = L.layerGroup().addTo(leafletMap);
+    setMapBaseLayer(activeBaseLayer);
+
+    leafletMap.on('click', (ev) => {
+      const lat = Number(ev.latlng.lat.toFixed(6));
+      const lon = Number(ev.latlng.lng.toFixed(6));
+      if (mapMode === 'single') {
+        placeOrMoveSingleMarker(lat, lon);
+      } else if (mapMode === 'overview' && mapPlacingTreeIdx !== null) {
+        const idx = mapPlacingTreeIdx;
+        if (state.trees[idx]) {
+          state.trees[idx].gpsLat = lat;
+          state.trees[idx].gpsLon = lon;
+          saveState();
+          updateTreeGpsUI(idx);
+          mapPlacingTreeIdx = null;
+          renderOverviewMapContents(false);
+          showMapToast(`Baum #${idx + 1} platziert ✓`);
+        }
+      }
+    });
+
+    return true;
+  }
+
+  function updateSingleCoordsFooter() {
+    if (mapSinglePendingLat !== null && mapSinglePendingLon !== null) {
+      mapCoordsDisplayEl.textContent = `📍 ${mapSinglePendingLat.toFixed(6)}, ${mapSinglePendingLon.toFixed(6)}`;
+      btnMapApplyEl.disabled = false;
+    } else {
+      mapCoordsDisplayEl.textContent = 'Tippe auf die Karte, um den Standort zu setzen';
+      btnMapApplyEl.disabled = true;
+    }
+  }
+
+  function placeOrMoveSingleMarker(lat, lon) {
+    mapSinglePendingLat = Number(lat.toFixed(6));
+    mapSinglePendingLon = Number(lon.toFixed(6));
+    const tree = state.trees[mapSingleTreeIdx];
+    const subLabel = getTreeMapShortLabel(tree);
+    if (mapSingleMarker) {
+      mapSingleMarker.setLatLng([mapSinglePendingLat, mapSinglePendingLon]);
+    } else if (mapMarkersLayer) {
+      mapSingleMarker = L.marker([mapSinglePendingLat, mapSinglePendingLon], {
+        draggable: true,
+        autoPan: true,
+        zIndexOffset: 500,
+        icon: createTreePinIcon(mapSingleTreeIdx + 1, subLabel, { draggable: true })
+      }).addTo(mapMarkersLayer);
+      mapSingleMarker.on('dragend', () => {
+        const ll = mapSingleMarker.getLatLng();
+        mapSinglePendingLat = Number(ll.lat.toFixed(6));
+        mapSinglePendingLon = Number(ll.lng.toFixed(6));
+        updateSingleCoordsFooter();
+      });
+    }
+    updateSingleCoordsFooter();
+  }
+
+  function showMapModalShell() {
+    mapOfflineNoticeEl.classList.toggle('visible', !navigator.onLine);
+    mapModalEl.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(); }, 60);
+    setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(); }, 260);
+  }
+
+  function closeMapModal() {
+    mapModalEl.classList.remove('open');
+    document.body.style.overflow = '';
+    mapPlacingTreeIdx = null;
+  }
+
+  function openSingleTreeMap(tIdx) {
+    const tree = state.trees[tIdx];
+    if (!tree) return;
+    mapMode = 'single';
+    mapSingleTreeIdx = tIdx;
+    mapSinglePendingLat = null;
+    mapSinglePendingLon = null;
+    mapSingleMarker = null;
+    mapPlacingTreeIdx = null;
+
+    mapTitleEl.textContent = `Baum #${tIdx + 1} positionieren`;
+    mapSubEl.textContent = getTreeMapShortLabel(tree) || 'Tippen oder Marker ziehen';
+    mapMissingBarEl.classList.remove('visible');
+    mapMissingBarEl.innerHTML = '';
+    mapHintBannerEl.textContent = 'Tippe auf die Karte oder ziehe den roten Pin exakt an den Baum';
+    mapHintBannerEl.classList.add('visible');
+    mapCoordsDisplayEl.style.display = 'block';
+    mapSingleActionsEl.style.display = 'flex';
+    mapOverviewActionsEl.style.display = 'none';
+
+    showMapModalShell();
+    if (!ensureLeafletMap()) return;
+
+    mapMarkersLayer.clearLayers();
+
+    // Show other already-placed trees as subtle non-interactive reference pins
+    state.trees.forEach((other, idx) => {
+      if (idx === tIdx || !isValidTreeCoords(other)) return;
+      L.marker([Number(other.gpsLat), Number(other.gpsLon)], {
+        interactive: false,
+        icon: createTreePinIcon(idx + 1, getTreeMapShortLabel(other), { ref: true })
+      }).addTo(mapMarkersLayer);
+    });
+
+    // Start position priority:
+    // 1. This tree's own coordinates
+    // 2. Another tree's coordinates in current project
+    // 3. Object GPS (state.gpsCoords)
+    // 4. Current device location
+    let startPos = null;
+    let startZoom = 19;
+    let shouldDropInitialPin = true;
+
+    if (isValidTreeCoords(tree)) {
+      startPos = { lat: Number(tree.gpsLat), lon: Number(tree.gpsLon) };
+      startZoom = 19;
+    } else {
+      const otherTree = state.trees.find((other, idx) => idx !== tIdx && isValidTreeCoords(other));
+      if (otherTree) {
+        startPos = { lat: Number(otherTree.gpsLat), lon: Number(otherTree.gpsLon) };
+        startZoom = 18;
+      } else {
+        const objPos = parseObjectGpsCoords();
+        if (objPos) {
+          startPos = objPos;
+          startZoom = 18;
+        } else {
+          shouldDropInitialPin = false;
+        }
+      }
+    }
+
+    if (startPos) {
+      leafletMap.setView([startPos.lat, startPos.lon], startZoom);
+      if (shouldDropInitialPin) {
+        placeOrMoveSingleMarker(startPos.lat, startPos.lon);
+      }
+    } else {
+      leafletMap.setView([51.1657, 10.4515], 6);
+      updateSingleCoordsFooter();
+      if (navigator.geolocation) {
+        mapCoordsDisplayEl.textContent = '⏳ Ermittle Gerätestandort... (oder direkt auf Karte tippen)';
+        navigator.geolocation.getCurrentPosition((pos) => {
+          if (!mapModalEl.classList.contains('open') || mapMode !== 'single' || mapSingleTreeIdx !== tIdx) return;
+          if (mapSinglePendingLat !== null) return; // User already tapped manually
+          const lat = Number(pos.coords.latitude.toFixed(6));
+          const lon = Number(pos.coords.longitude.toFixed(6));
+          leafletMap.setView([lat, lon], 18);
+          placeOrMoveSingleMarker(lat, lon);
+        }, () => {
+          if (mapMode === 'single' && mapSinglePendingLat === null) {
+            updateSingleCoordsFooter();
+          }
+        }, { enableHighAccuracy: true, timeout: 10000 });
+      }
+    }
+  }
+
+  function updateDragToggleUI() {
+    if (!btnMapDragToggleEl) return;
+    btnMapDragToggleEl.classList.toggle('active', mapDragEnabled);
+    btnMapDragToggleEl.textContent = mapDragEnabled
+      ? '✋ Pins verschieben: An'
+      : '📌 Pins verschieben: Aus';
+  }
+
+  function renderMissingTreesBar() {
+    const missing = [];
+    state.trees.forEach((t, idx) => {
+      if (!isValidTreeCoords(t)) missing.push({ t, idx });
+    });
+
+    if (!missing.length) {
+      mapMissingBarEl.classList.remove('visible');
+      mapMissingBarEl.innerHTML = '';
+      mapPlacingTreeIdx = null;
+      if (mapDragEnabled) {
+        mapHintBannerEl.textContent = 'Pins per Ziehen verschieben – Position wird sofort gespeichert';
+        mapHintBannerEl.classList.add('visible');
+      } else {
+        mapHintBannerEl.classList.remove('visible');
+      }
+      if (leafletMap) setTimeout(() => leafletMap.invalidateSize(), 50);
+      return;
+    }
+
+    mapMissingBarEl.innerHTML = '<span class="map-missing-label">Ohne Standort:</span>';
+    missing.forEach(({ t, idx }) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'map-missing-chip' + (mapPlacingTreeIdx === idx ? ' selected' : '');
+      const shortArt = t.baumart === 'Sonstige' ? (t.baumartSonstige || 'Sonstige') : (t.baumart || '');
+      btn.textContent = shortArt ? `Baum #${idx + 1} (${shortArt.slice(0, 10)})` : `Baum #${idx + 1}`;
+      btn.addEventListener('click', () => {
+        mapPlacingTreeIdx = mapPlacingTreeIdx === idx ? null : idx;
+        renderMissingTreesBar();
+      });
+      mapMissingBarEl.appendChild(btn);
+    });
+    mapMissingBarEl.classList.add('visible');
+
+    if (mapPlacingTreeIdx !== null) {
+      mapHintBannerEl.textContent = `Tippe auf die Karte, um Baum #${mapPlacingTreeIdx + 1} zu platzieren`;
+      mapHintBannerEl.classList.add('visible');
+    } else if (mapDragEnabled) {
+      mapHintBannerEl.textContent = 'Pins per Ziehen verschieben – Position wird sofort gespeichert';
+      mapHintBannerEl.classList.add('visible');
+    } else {
+      mapHintBannerEl.classList.remove('visible');
+    }
+    if (leafletMap) setTimeout(() => leafletMap.invalidateSize(), 50);
+  }
+
+  function renderOverviewMapContents(shouldFitBounds) {
+    if (!leafletMap || !mapMarkersLayer) return;
+    mapMarkersLayer.clearLayers();
+    mapOverviewMarkers = [];
+
+    const placed = [];
+    state.trees.forEach((tree, idx) => {
+      if (!isValidTreeCoords(tree)) return;
+      const lat = Number(tree.gpsLat);
+      const lon = Number(tree.gpsLon);
+      placed.push({ tree, idx, lat, lon });
+
+      const marker = L.marker([lat, lon], {
+        draggable: mapDragEnabled,
+        autoPan: true,
+        icon: createTreePinIcon(idx + 1, getTreeMapShortLabel(tree), { draggable: mapDragEnabled })
+      }).addTo(mapMarkersLayer);
+
+      const buildPopupHtml = (la, lo) => {
+        const art = tree.baumart === 'Sonstige' ? (tree.baumartSonstige || 'Sonstige') : (tree.baumart || 'Baumart nicht gewählt');
+        const kat = String(tree.katasterNr || '').trim();
+        return `<strong>Baum #${idx + 1}</strong><br>${escapeHtml(art)}${kat ? `<br>Kataster-Nr.: ${escapeHtml(kat)}` : ''}<br><small>${la.toFixed(6)}, ${lo.toFixed(6)}</small>`;
+      };
+
+      marker.bindPopup(buildPopupHtml(lat, lon));
+      marker.on('dragend', () => {
+        const ll = marker.getLatLng();
+        const newLat = Number(ll.lat.toFixed(6));
+        const newLon = Number(ll.lng.toFixed(6));
+        state.trees[idx].gpsLat = newLat;
+        state.trees[idx].gpsLon = newLon;
+        saveState();
+        updateTreeGpsUI(idx);
+        marker.setPopupContent(buildPopupHtml(newLat, newLon));
+        showMapToast('Position aktualisiert ✓');
+      });
+
+      mapOverviewMarkers.push({ marker, idx, tree });
+    });
+
+    const total = state.trees.length;
+    mapSubEl.textContent = `${placed.length} von ${total} ${total === 1 ? 'Baum' : 'Bäumen'} platziert`;
+    renderMissingTreesBar();
+
+    if (shouldFitBounds) {
+      if (placed.length >= 2) {
+        const bounds = L.latLngBounds(placed.map(p => [p.lat, p.lon]));
+        leafletMap.fitBounds(bounds, { padding: [54, 54], maxZoom: 19 });
+      } else if (placed.length === 1) {
+        leafletMap.setView([placed[0].lat, placed[0].lon], 18);
+      } else {
+        const objPos = parseObjectGpsCoords();
+        if (objPos) {
+          leafletMap.setView([objPos.lat, objPos.lon], 18);
+        } else {
+          leafletMap.setView([51.1657, 10.4515], 6);
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((pos) => {
+              if (!mapModalEl.classList.contains('open') || mapMode !== 'overview') return;
+              if (state.trees.some(isValidTreeCoords)) return;
+              leafletMap.setView([pos.coords.latitude, pos.coords.longitude], 18);
+            }, () => {}, { enableHighAccuracy: true, timeout: 10000 });
+          }
+        }
+      }
+    }
+  }
+
+  function openOverviewMap() {
+    mapMode = 'overview';
+    mapDragEnabled = false; // Standardmäßig Aus zum Schutz vor versehentlichem Verschieben
+    mapPlacingTreeIdx = null;
+    updateDragToggleUI();
+
+    mapTitleEl.textContent = 'Gesamtkarte Projekt';
+    mapCoordsDisplayEl.style.display = 'none';
+    mapSingleActionsEl.style.display = 'none';
+    mapOverviewActionsEl.style.display = 'flex';
+
+    showMapModalShell();
+    if (!ensureLeafletMap()) return;
+    renderOverviewMapContents(true);
+  }
+
+  document.getElementById('btnLayerSat').addEventListener('click', () => setMapBaseLayer('sat'));
+  document.getElementById('btnLayerOsm').addEventListener('click', () => setMapBaseLayer('osm'));
+  document.getElementById('btnCloseMapModal').addEventListener('click', closeMapModal);
+  document.getElementById('btnMapCancel').addEventListener('click', closeMapModal);
+  document.getElementById('btnMapDone').addEventListener('click', closeMapModal);
+
+  btnMapApplyEl.addEventListener('click', () => {
+    if (mapMode !== 'single' || mapSinglePendingLat === null || mapSinglePendingLon === null) return;
+    const tree = state.trees[mapSingleTreeIdx];
+    if (tree) {
+      tree.gpsLat = Number(mapSinglePendingLat.toFixed(6));
+      tree.gpsLon = Number(mapSinglePendingLon.toFixed(6));
+      saveState();
+      updateTreeGpsUI(mapSingleTreeIdx);
+    }
+    closeMapModal();
+  });
+
+  btnMapDragToggleEl.addEventListener('click', () => {
+    if (mapMode !== 'overview') return;
+    mapDragEnabled = !mapDragEnabled;
+    if (mapDragEnabled) mapPlacingTreeIdx = null;
+    updateDragToggleUI();
+    renderOverviewMapContents(false);
+  });
+
+  document.getElementById('btnMapLocate').addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      showMapToast('GPS nicht verfügbar');
+      return;
+    }
+    showMapToast('⏳ Ermittle Standort...');
+    navigator.geolocation.getCurrentPosition((pos) => {
+      if (!leafletMap) return;
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lon = Number(pos.coords.longitude.toFixed(6));
+      leafletMap.setView([lat, lon], 19);
+      if (mapMode === 'single') {
+        placeOrMoveSingleMarker(lat, lon);
+      }
+      showMapToast('Mein Standort zentriert ✓');
+    }, () => {
+      showMapToast('Standort nicht verfügbar');
+    }, { enableHighAccuracy: true, timeout: 10000 });
+  });
+
+  window.addEventListener('online', () => {
+    if (mapOfflineNoticeEl) mapOfflineNoticeEl.classList.remove('visible');
+  });
+  window.addEventListener('offline', () => {
+    if (mapOfflineNoticeEl && mapModalEl.classList.contains('open')) {
+      mapOfflineNoticeEl.classList.add('visible');
+    }
   });
 
   // Baumart Bottom-Sheet Picker Logic
@@ -2018,11 +3539,21 @@
       btn.className = 'picker-item' + (opt === currentVal ? ' selected' : '');
       btn.innerHTML = `<span>${escapeHtml(opt)}</span>${opt === currentVal ? '<span>✓</span>' : ''}`;
       btn.addEventListener('click', () => {
+        const prevWasSonstige = state.trees[activeBaumartTreeIdx].baumart === 'Sonstige';
         state.trees[activeBaumartTreeIdx].baumart = opt;
         if (opt !== 'Sonstige') state.trees[activeBaumartTreeIdx].baumartSonstige = '';
         saveState();
         closeBaumartPicker();
-        renderTrees();
+        if (prevWasSonstige || opt === 'Sonstige') {
+          renderTrees();
+        } else {
+          const trigger = document.querySelector(`[data-open-baumart="${activeBaumartTreeIdx}"]`);
+          if (trigger) {
+            trigger.classList.toggle('has-value', Boolean(opt));
+            const labelSpan = trigger.querySelector('span');
+            if (labelSpan) labelSpan.textContent = opt;
+          }
+        }
       });
       baumartListEl.appendChild(btn);
     });
@@ -3062,6 +4593,7 @@
   }
 
   document.getElementById('btnPrint').addEventListener('click', async () => {
+    flushPendingSave();
     setExportBusy(true);
     try {
       const fileName = getFileBaseName() + '.pdf';
@@ -3081,6 +4613,7 @@
   });
 
   document.getElementById('btnShare').addEventListener('click', async () => {
+    flushPendingSave();
     setExportBusy(true);
     try {
       const fileName = getFileBaseName() + '.pdf';
@@ -3143,6 +4676,8 @@
   renderHeaderFields();
   renderTrees();
   renderBottomSections();
+  updateOverviewMapButton();
+  updateArchiveCountBadge();
 })();
 </script>
 </body>
